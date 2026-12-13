@@ -1,0 +1,3057 @@
+{
+ "seeds": {
+  "first": 20000,
+  "count": 200
+ },
+ "evaluations": 1000,
+ "clip_rule": {
+  "candidates": {
+   "20": {
+    "coverage": {
+     "rate": 0.922,
+     "k": 922,
+     "n": 1000,
+     "low": 0.903606366597417,
+     "high": 0.937858786867286
+    },
+    "coverage_by_round": {
+     "1": 0.95,
+     "2": 0.94,
+     "3": 0.93,
+     "4": 0.89,
+     "5": 0.9
+    },
+    "min_round_coverage": 0.89,
+    "mean_width": 0.04301951577021256,
+    "rmse": 0.012301808402596226,
+    "mean_relative_error": 0.012508018915087434,
+    "passes": false
+   },
+   "50": {
+    "coverage": {
+     "rate": 0.945,
+     "k": 945,
+     "n": 1000,
+     "low": 0.9290084844579425,
+     "high": 0.958301204920464
+    },
+    "coverage_by_round": {
+     "1": 0.935,
+     "2": 0.95,
+     "3": 0.955,
+     "4": 0.96,
+     "5": 0.925
+    },
+    "min_round_coverage": 0.925,
+    "mean_width": 0.05500101853622083,
+    "rmse": 0.014389615618763063,
+    "mean_relative_error": 0.014735248029489969,
+    "passes": false
+   },
+   "sqrt(n)": {
+    "coverage": {
+     "rate": 0.948,
+     "k": 948,
+     "n": 1000,
+     "low": 0.9323649859494927,
+     "high": 0.9609234650560194
+    },
+    "coverage_by_round": {
+     "1": 0.94,
+     "2": 0.945,
+     "3": 0.96,
+     "4": 0.96,
+     "5": 0.935
+    },
+    "min_round_coverage": 0.935,
+    "mean_width": 0.059369937868470814,
+    "rmse": 0.015486259497226493,
+    "mean_relative_error": 0.015829838774957354,
+    "passes": true
+   },
+   "100": {
+    "coverage": {
+     "rate": 0.948,
+     "k": 948,
+     "n": 1000,
+     "low": 0.9323649859494927,
+     "high": 0.9609234650560194
+    },
+    "coverage_by_round": {
+     "1": 0.94,
+     "2": 0.945,
+     "3": 0.955,
+     "4": 0.96,
+     "5": 0.94
+    },
+    "min_round_coverage": 0.94,
+    "mean_width": 0.06301642854142368,
+    "rmse": 0.01658449934513885,
+    "mean_relative_error": 0.016812782145103115,
+    "passes": true
+   },
+   "none": {
+    "coverage": {
+     "rate": 0.948,
+     "k": 948,
+     "n": 1000,
+     "low": 0.9323649859494927,
+     "high": 0.9609234650560194
+    },
+    "coverage_by_round": {
+     "1": 0.94,
+     "2": 0.945,
+     "3": 0.96,
+     "4": 0.955,
+     "5": 0.94
+    },
+    "min_round_coverage": 0.94,
+    "mean_width": 0.06810414654044321,
+    "rmse": 0.01844560319166069,
+    "mean_relative_error": 0.01839219888366746,
+    "passes": true
+   }
+  },
+  "chosen": "sqrt(n)",
+  "criterion": "DR interval coverage >= 94% overall and >= 93% in every refit round; then the narrowest mean width"
+ },
+ "flag": {
+  "conditions": {
+   "1,000 rounds": {
+    "settings": {
+     "n_rounds": 1000
+    },
+    "evaluations": 500,
+    "mean_reward_rate": 0.777034,
+    "median_ess": 102.33197517158746,
+    "failure_rate": {
+     "ipw": 0.636,
+     "snipw": 0.424,
+     "dr": 0.256,
+     "dros": 0.108,
+     "dm": 0.1,
+     "any": 0.774,
+     "robust": 0.476
+    }
+   },
+   "2,500 rounds": {
+    "settings": {
+     "n_rounds": 2500
+    },
+    "evaluations": 500,
+    "mean_reward_rate": 0.7835736,
+    "median_ess": 278.76037579854165,
+    "failure_rate": {
+     "ipw": 0.418,
+     "snipw": 0.174,
+     "dr": 0.096,
+     "dros": 0.022,
+     "dm": 0.024,
+     "any": 0.522,
+     "robust": 0.216
+    }
+   },
+   "5,000 rounds": {
+    "settings": {
+     "n_rounds": 5000
+    },
+    "evaluations": 500,
+    "mean_reward_rate": 0.7861304,
+    "median_ess": 590.0278614899182,
+    "failure_rate": {
+     "ipw": 0.26,
+     "snipw": 0.052,
+     "dr": 0.02,
+     "dros": 0.004,
+     "dm": 0.008,
+     "any": 0.288,
+     "robust": 0.058
+    }
+   },
+   "10,000 rounds": {
+    "settings": {
+     "n_rounds": 10000
+    },
+    "evaluations": 500,
+    "mean_reward_rate": 0.7867384,
+    "median_ess": 1150.7223548548952,
+    "failure_rate": {
+     "ipw": 0.148,
+     "snipw": 0.012,
+     "dr": 0.004,
+     "dros": 0.004,
+     "dm": 0.004,
+     "any": 0.158,
+     "robust": 0.014
+    }
+   },
+   "20,000 rounds": {
+    "settings": {
+     "n_rounds": 20000
+    },
+    "evaluations": 500,
+    "mean_reward_rate": 0.7871770000000001,
+    "median_ess": 2281.1666984812296,
+    "failure_rate": {
+     "ipw": 0.058,
+     "snipw": 0.0,
+     "dr": 0.0,
+     "dros": 0.004,
+     "dm": 0.004,
+     "any": 0.058,
+     "robust": 0.0
+    }
+   },
+   "5,000 rounds, rarer reward": {
+    "settings": {
+     "n_rounds": 5000,
+     "base_logit": -1.0
+    },
+    "evaluations": 500,
+    "mean_reward_rate": 0.5664992,
+    "median_ess": 552.5762389144186,
+    "failure_rate": {
+     "ipw": 0.344,
+     "snipw": 0.248,
+     "dr": 0.14,
+     "dros": 0.056,
+     "dm": 0.056,
+     "any": 0.466,
+     "robust": 0.298
+    }
+   },
+   "5,000 rounds, rare reward": {
+    "settings": {
+     "n_rounds": 5000,
+     "base_logit": -2.5
+    },
+    "evaluations": 500,
+    "mean_reward_rate": 0.3338888,
+    "median_ess": 399.84193963507914,
+    "failure_rate": {
+     "ipw": 0.49,
+     "snipw": 0.494,
+     "dr": 0.38,
+     "dros": 0.206,
+     "dm": 0.214,
+     "any": 0.698,
+     "robust": 0.576
+    }
+   },
+   "20,000 rounds, rare reward": {
+    "settings": {
+     "n_rounds": 20000,
+     "base_logit": -2.5
+    },
+    "evaluations": 500,
+    "mean_reward_rate": 0.3345875,
+    "median_ess": 1737.6549128106515,
+    "failure_rate": {
+     "ipw": 0.196,
+     "snipw": 0.164,
+     "dr": 0.112,
+     "dros": 0.108,
+     "dm": 0.162,
+     "any": 0.276,
+     "robust": 0.194
+    }
+   }
+  },
+  "seeds": {
+   "first": 20000,
+   "count": 100
+  },
+  "evaluations": 4000,
+  "levels": {
+   "caution": {
+    "target": "any",
+    "failure_rate": 0.405,
+    "chosen": "predicted relative standard error of IPW",
+    "rule": {
+     "primary": {
+      "name": "predicted relative standard error of IPW",
+      "score": "rse_ipw",
+      "side": "above",
+      "threshold": 0.05
+     },
+     "secondary": null
+    },
+    "families": {
+     "effective rounds + clipped share": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "effective rounds",
+        "score": "ess",
+        "side": "below",
+        "threshold": 700.0
+       },
+       "secondary": {
+        "name": "clipped share",
+        "score": "clipped_share",
+        "side": "above",
+        "threshold": 0.0006
+       }
+      },
+      "n": 4000,
+      "tp": 1284,
+      "fp": 812,
+      "fn": 336,
+      "tn": 1568,
+      "flagged_share": 0.524,
+      "failure_rate": 0.405,
+      "precision": 0.6125954198473282,
+      "precision_ci": [
+       0.5913556244261251,
+       0.6335197818276356
+      ],
+      "recall": 0.7925925925925926,
+      "recall_ci": [
+       0.7720184479182505,
+       0.8121006918693332
+      ],
+      "f1": 0.6910656620021528,
+      "failure_rate_flagged": 0.6125954198473282,
+      "failure_rate_unflagged": 0.17647058823529413,
+      "failure_rate_unflagged_ci": [
+       0.15959299736955743,
+       0.19435087062786185
+      ]
+     },
+     "effective rounds + clipped rounds": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "effective rounds",
+        "score": "ess",
+        "side": "below",
+        "threshold": 700.0
+       },
+       "secondary": {
+        "name": "clipped rounds",
+        "score": "clipped_count",
+        "side": "above",
+        "threshold": 6.0
+       }
+      },
+      "n": 4000,
+      "tp": 1293,
+      "fp": 829,
+      "fn": 327,
+      "tn": 1551,
+      "flagged_share": 0.5305,
+      "failure_rate": 0.405,
+      "precision": 0.6093308199811499,
+      "precision_ci": [
+       0.5881967748676027,
+       0.6301623618192896
+      ],
+      "recall": 0.7981481481481482,
+      "recall_ci": [
+       0.7777615002341772,
+       0.8174482897930513
+      ],
+      "f1": 0.6910742918225549,
+      "failure_rate_flagged": 0.6093308199811499,
+      "failure_rate_unflagged": 0.17412140575079874,
+      "failure_rate_unflagged_ci": [
+       0.1572235439835866,
+       0.19204345664595074
+      ]
+     },
+     "effective rounds": {
+      "thresholds": 1,
+      "rule": {
+       "primary": {
+        "name": "effective rounds",
+        "score": "ess",
+        "side": "below",
+        "threshold": 700.0
+       },
+       "secondary": null
+      },
+      "n": 4000,
+      "tp": 1284,
+      "fp": 812,
+      "fn": 336,
+      "tn": 1568,
+      "flagged_share": 0.524,
+      "failure_rate": 0.405,
+      "precision": 0.6125954198473282,
+      "precision_ci": [
+       0.5913556244261251,
+       0.6335197818276356
+      ],
+      "recall": 0.7925925925925926,
+      "recall_ci": [
+       0.7720184479182505,
+       0.8121006918693332
+      ],
+      "f1": 0.6910656620021528,
+      "failure_rate_flagged": 0.6125954198473282,
+      "failure_rate_unflagged": 0.17647058823529413,
+      "failure_rate_unflagged_ci": [
+       0.15959299736955743,
+       0.19435087062786185
+      ]
+     },
+     "effective rounds as a share of the log + clipped share": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "effective rounds as a share of the log",
+        "score": "ess_share",
+        "side": "below",
+        "threshold": 0.065
+       },
+       "secondary": {
+        "name": "clipped share",
+        "score": "clipped_share",
+        "side": "above",
+        "threshold": 0.0002
+       }
+      },
+      "n": 4000,
+      "tp": 1154,
+      "fp": 793,
+      "fn": 466,
+      "tn": 1587,
+      "flagged_share": 0.48675,
+      "failure_rate": 0.405,
+      "precision": 0.5927067282999486,
+      "precision_ci": [
+       0.5704995433567732,
+       0.6146342180912568
+      ],
+      "recall": 0.7123456790123457,
+      "recall_ci": [
+       0.6896230423410676,
+       0.7342962567234355
+      ],
+      "f1": 0.6470423324922904,
+      "failure_rate_flagged": 0.5927067282999486,
+      "failure_rate_unflagged": 0.22698490014612763,
+      "failure_rate_unflagged_ci": [
+       0.20902188462160992,
+       0.245730784018977
+      ]
+     },
+     "effective rounds as a share of the log + clipped rounds": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "effective rounds as a share of the log",
+        "score": "ess_share",
+        "side": "below",
+        "threshold": 0.07
+       },
+       "secondary": {
+        "name": "clipped rounds",
+        "score": "clipped_count",
+        "side": "above",
+        "threshold": 0.0
+       }
+      },
+      "n": 4000,
+      "tp": 1335,
+      "fp": 1343,
+      "fn": 285,
+      "tn": 1037,
+      "flagged_share": 0.6695,
+      "failure_rate": 0.405,
+      "precision": 0.49850634802091115,
+      "precision_ci": [
+       0.47939304739452404,
+       0.5176229175016416
+      ],
+      "recall": 0.8240740740740741,
+      "recall_ci": [
+       0.8046420872047573,
+       0.842323788512406
+      ],
+      "f1": 0.6212191717077711,
+      "failure_rate_flagged": 0.49850634802091115,
+      "failure_rate_unflagged": 0.21558245083207261,
+      "failure_rate_unflagged_ci": [
+       0.19368880960848234,
+       0.23874800060714088
+      ]
+     },
+     "effective rounds as a share of the log": {
+      "thresholds": 1,
+      "rule": {
+       "primary": {
+        "name": "effective rounds as a share of the log",
+        "score": "ess_share",
+        "side": "below",
+        "threshold": 0.14
+       },
+       "secondary": null
+      },
+      "n": 4000,
+      "tp": 1268,
+      "fp": 1254,
+      "fn": 352,
+      "tn": 1126,
+      "flagged_share": 0.6305,
+      "failure_rate": 0.405,
+      "precision": 0.5027755749405234,
+      "precision_ci": [
+       0.4830700169949206,
+       0.522474680518012
+      ],
+      "recall": 0.782716049382716,
+      "recall_ci": [
+       0.7618223429854989,
+       0.8025800411493286
+      ],
+      "f1": 0.6122646064703042,
+      "failure_rate_flagged": 0.5027755749405234,
+      "failure_rate_unflagged": 0.2381596752368065,
+      "failure_rate_unflagged_ci": [
+       0.2166431106541796,
+       0.26072173601788284
+      ]
+     },
+     "predicted relative standard error + clipped share": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "predicted relative standard error",
+        "score": "rse",
+        "side": "above",
+        "threshold": 0.0325
+       },
+       "secondary": {
+        "name": "clipped share",
+        "score": "clipped_share",
+        "side": "above",
+        "threshold": 0.0006
+       }
+      },
+      "n": 4000,
+      "tp": 1257,
+      "fp": 731,
+      "fn": 363,
+      "tn": 1649,
+      "flagged_share": 0.497,
+      "failure_rate": 0.405,
+      "precision": 0.6322937625754527,
+      "precision_ci": [
+       0.6106637205929675,
+       0.6535328515006036
+      ],
+      "recall": 0.7759259259259259,
+      "recall_ci": [
+       0.7548223606538818,
+       0.7960247239996099
+      ],
+      "f1": 0.6967849223946785,
+      "failure_rate_flagged": 0.6322937625754527,
+      "failure_rate_unflagged": 0.18041749502982107,
+      "failure_rate_unflagged_ci": [
+       0.16384170766068246,
+       0.19792996021334258
+      ]
+     },
+     "predicted relative standard error + clipped rounds": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "predicted relative standard error",
+        "score": "rse",
+        "side": "above",
+        "threshold": 0.025
+       },
+       "secondary": {
+        "name": "clipped rounds",
+        "score": "clipped_count",
+        "side": "above",
+        "threshold": 13.0
+       }
+      },
+      "n": 4000,
+      "tp": 1399,
+      "fp": 1020,
+      "fn": 221,
+      "tn": 1360,
+      "flagged_share": 0.60475,
+      "failure_rate": 0.405,
+      "precision": 0.5783381562629185,
+      "precision_ci": [
+       0.5583674344996298,
+       0.5981189315531611
+      ],
+      "recall": 0.8635802469135803,
+      "recall_ci": [
+       0.8458983993371031,
+       0.8799326302752566
+      ],
+      "f1": 0.6927457291408765,
+      "failure_rate_flagged": 0.5783381562629185,
+      "failure_rate_unflagged": 0.13978494623655913,
+      "failure_rate_unflagged_ci": [
+       0.12305672730682808,
+       0.1578628479473213
+      ]
+     },
+     "predicted relative standard error": {
+      "thresholds": 1,
+      "rule": {
+       "primary": {
+        "name": "predicted relative standard error",
+        "score": "rse",
+        "side": "above",
+        "threshold": 0.025
+       },
+       "secondary": null
+      },
+      "n": 4000,
+      "tp": 1399,
+      "fp": 1020,
+      "fn": 221,
+      "tn": 1360,
+      "flagged_share": 0.60475,
+      "failure_rate": 0.405,
+      "precision": 0.5783381562629185,
+      "precision_ci": [
+       0.5583674344996298,
+       0.5981189315531611
+      ],
+      "recall": 0.8635802469135803,
+      "recall_ci": [
+       0.8458983993371031,
+       0.8799326302752566
+      ],
+      "f1": 0.6927457291408765,
+      "failure_rate_flagged": 0.5783381562629185,
+      "failure_rate_unflagged": 0.13978494623655913,
+      "failure_rate_unflagged_ci": [
+       0.12305672730682808,
+       0.1578628479473213
+      ]
+     },
+     "predicted relative standard error of IPW + clipped share": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "predicted relative standard error of IPW",
+        "score": "rse_ipw",
+        "side": "above",
+        "threshold": 0.05
+       },
+       "secondary": {
+        "name": "clipped share",
+        "score": "clipped_share",
+        "side": "above",
+        "threshold": 0.0008
+       }
+      },
+      "n": 4000,
+      "tp": 1292,
+      "fp": 689,
+      "fn": 328,
+      "tn": 1691,
+      "flagged_share": 0.49525,
+      "failure_rate": 0.405,
+      "precision": 0.6521958606764261,
+      "precision_ci": [
+       0.6307571314874593,
+       0.6731831363170759
+      ],
+      "recall": 0.7975308641975308,
+      "recall_ci": [
+       0.7771231006851054,
+       0.8168543958078767
+      ],
+      "f1": 0.7175784504304359,
+      "failure_rate_flagged": 0.6521958606764261,
+      "failure_rate_unflagged": 0.16245666171371967,
+      "failure_rate_unflagged_ci": [
+       0.14661814845915272,
+       0.179281825078077
+      ]
+     },
+     "predicted relative standard error of IPW + clipped rounds": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "predicted relative standard error of IPW",
+        "score": "rse_ipw",
+        "side": "above",
+        "threshold": 0.05
+       },
+       "secondary": {
+        "name": "clipped rounds",
+        "score": "clipped_count",
+        "side": "above",
+        "threshold": 12.0
+       }
+      },
+      "n": 4000,
+      "tp": 1292,
+      "fp": 689,
+      "fn": 328,
+      "tn": 1691,
+      "flagged_share": 0.49525,
+      "failure_rate": 0.405,
+      "precision": 0.6521958606764261,
+      "precision_ci": [
+       0.6307571314874593,
+       0.6731831363170759
+      ],
+      "recall": 0.7975308641975308,
+      "recall_ci": [
+       0.7771231006851054,
+       0.8168543958078767
+      ],
+      "f1": 0.7175784504304359,
+      "failure_rate_flagged": 0.6521958606764261,
+      "failure_rate_unflagged": 0.16245666171371967,
+      "failure_rate_unflagged_ci": [
+       0.14661814845915272,
+       0.179281825078077
+      ]
+     },
+     "predicted relative standard error of IPW": {
+      "thresholds": 1,
+      "rule": {
+       "primary": {
+        "name": "predicted relative standard error of IPW",
+        "score": "rse_ipw",
+        "side": "above",
+        "threshold": 0.05
+       },
+       "secondary": null
+      },
+      "n": 4000,
+      "tp": 1292,
+      "fp": 689,
+      "fn": 328,
+      "tn": 1691,
+      "flagged_share": 0.49525,
+      "failure_rate": 0.405,
+      "precision": 0.6521958606764261,
+      "precision_ci": [
+       0.6307571314874593,
+       0.6731831363170759
+      ],
+      "recall": 0.7975308641975308,
+      "recall_ci": [
+       0.7771231006851054,
+       0.8168543958078767
+      ],
+      "f1": 0.7175784504304359,
+      "failure_rate_flagged": 0.6521958606764261,
+      "failure_rate_unflagged": 0.16245666171371967,
+      "failure_rate_unflagged_ci": [
+       0.14661814845915272,
+       0.179281825078077
+      ]
+     },
+     "clipped share": {
+      "thresholds": 1,
+      "rule": {
+       "primary": null,
+       "secondary": {
+        "name": "clipped share",
+        "score": "clipped_share",
+        "side": "above",
+        "threshold": 0.0002
+       }
+      },
+      "n": 4000,
+      "tp": 1099,
+      "fp": 685,
+      "fn": 521,
+      "tn": 1695,
+      "flagged_share": 0.446,
+      "failure_rate": 0.405,
+      "precision": 0.6160313901345291,
+      "precision_ci": [
+       0.5930068838814959,
+       0.6386735513686035
+      ],
+      "recall": 0.678395061728395,
+      "recall_ci": [
+       0.655033115080107,
+       0.7011087484418337
+      ],
+      "f1": 0.6457109283196241,
+      "failure_rate_flagged": 0.6160313901345291,
+      "failure_rate_unflagged": 0.23510830324909748,
+      "failure_rate_unflagged_ci": [
+       0.21758596457267726,
+       0.2533337835058425
+      ]
+     },
+     "clipped rounds": {
+      "thresholds": 1,
+      "rule": {
+       "primary": null,
+       "secondary": {
+        "name": "clipped rounds",
+        "score": "clipped_count",
+        "side": "above",
+        "threshold": 0.0
+       }
+      },
+      "n": 4000,
+      "tp": 1333,
+      "fp": 1342,
+      "fn": 287,
+      "tn": 1038,
+      "flagged_share": 0.66875,
+      "failure_rate": 0.405,
+      "precision": 0.4983177570093458,
+      "precision_ci": [
+       0.479193877062835,
+       0.5174453226943533
+      ],
+      "recall": 0.8228395061728395,
+      "recall_ci": [
+       0.8033588982185114,
+       0.8411424140153949
+      ],
+      "f1": 0.6207217694994179,
+      "failure_rate_flagged": 0.4983177570093458,
+      "failure_rate_unflagged": 0.21660377358490565,
+      "failure_rate_unflagged_ci": [
+       0.19469443392451177,
+       0.2397775102323375
+      ]
+     }
+    },
+    "by_condition": {
+     "1,000 rounds": {
+      "n": 500,
+      "tp": 380,
+      "fp": 101,
+      "fn": 7,
+      "tn": 12,
+      "flagged_share": 0.962,
+      "failure_rate": 0.774,
+      "precision": 0.7900207900207901,
+      "precision_ci": [
+       0.750851049531339,
+       0.8255811373447702
+      ],
+      "recall": 0.9819121447028424,
+      "recall_ci": [
+       0.9630886972887274,
+       0.9926975882950575
+      ],
+      "f1": 0.8755760368663595,
+      "failure_rate_flagged": 0.7900207900207901,
+      "failure_rate_unflagged": 0.3684210526315789,
+      "failure_rate_unflagged_ci": [
+       0.16288587215509964,
+       0.6164220766855947
+      ]
+     },
+     "2,500 rounds": {
+      "n": 500,
+      "tp": 218,
+      "fp": 133,
+      "fn": 43,
+      "tn": 106,
+      "flagged_share": 0.702,
+      "failure_rate": 0.522,
+      "precision": 0.6210826210826211,
+      "precision_ci": [
+       0.5680572460738256,
+       0.6720465099069397
+      ],
+      "recall": 0.8352490421455939,
+      "recall_ci": [
+       0.784568048877055,
+       0.8781296755249535
+      ],
+      "f1": 0.7124183006535948,
+      "failure_rate_flagged": 0.6210826210826211,
+      "failure_rate_unflagged": 0.28859060402684567,
+      "failure_rate_unflagged_ci": [
+       0.2173738315934589,
+       0.3684237974798373
+      ]
+     },
+     "5,000 rounds": {
+      "n": 500,
+      "tp": 85,
+      "fp": 110,
+      "fn": 59,
+      "tn": 246,
+      "flagged_share": 0.39,
+      "failure_rate": 0.288,
+      "precision": 0.4358974358974359,
+      "precision_ci": [
+       0.36518821210883623,
+       0.5085856896717856
+      ],
+      "recall": 0.5902777777777778,
+      "recall_ci": [
+       0.5053145683757251,
+       0.6714479503378668
+      ],
+      "f1": 0.5014749262536873,
+      "failure_rate_flagged": 0.4358974358974359,
+      "failure_rate_unflagged": 0.19344262295081968,
+      "failure_rate_unflagged_ci": [
+       0.15064258257129823,
+       0.24231082703411674
+      ]
+     },
+     "10,000 rounds": {
+      "n": 500,
+      "tp": 21,
+      "fp": 32,
+      "fn": 58,
+      "tn": 389,
+      "flagged_share": 0.106,
+      "failure_rate": 0.158,
+      "precision": 0.39622641509433965,
+      "precision_ci": [
+       0.26451644079455927,
+       0.5399569465345293
+      ],
+      "recall": 0.26582278481012656,
+      "recall_ci": [
+       0.17268011495801258,
+       0.37719670402164024
+      ],
+      "f1": 0.3181818181818182,
+      "failure_rate_flagged": 0.39622641509433965,
+      "failure_rate_unflagged": 0.1297539149888143,
+      "failure_rate_unflagged_ci": [
+       0.10002183936787666,
+       0.16448773699064267
+      ]
+     },
+     "20,000 rounds": {
+      "n": 500,
+      "tp": 0,
+      "fp": 0,
+      "fn": 29,
+      "tn": 471,
+      "flagged_share": 0.0,
+      "failure_rate": 0.058,
+      "precision": null,
+      "precision_ci": null,
+      "recall": 0.0,
+      "recall_ci": [
+       0.0,
+       0.11944486906950269
+      ],
+      "f1": 0.0,
+      "failure_rate_flagged": null,
+      "failure_rate_unflagged": 0.058,
+      "failure_rate_unflagged_ci": [
+       0.039183868797187785,
+       0.08223822089383528
+      ]
+     },
+     "5,000 rounds, rarer reward": {
+      "n": 500,
+      "tp": 181,
+      "fp": 115,
+      "fn": 52,
+      "tn": 152,
+      "flagged_share": 0.592,
+      "failure_rate": 0.466,
+      "precision": 0.6114864864864865,
+      "precision_ci": [
+       0.5533797694377594,
+       0.6673376169341396
+      ],
+      "recall": 0.776824034334764,
+      "recall_ci": [
+       0.7178583397368412,
+       0.8286002810614681
+      ],
+      "f1": 0.6843100189035917,
+      "failure_rate_flagged": 0.6114864864864865,
+      "failure_rate_unflagged": 0.2549019607843137,
+      "failure_rate_unflagged_ci": [
+       0.19661169366603043,
+       0.32046349495153564
+      ]
+     },
+     "5,000 rounds, rare reward": {
+      "n": 500,
+      "tp": 338,
+      "fp": 121,
+      "fn": 11,
+      "tn": 30,
+      "flagged_share": 0.918,
+      "failure_rate": 0.698,
+      "precision": 0.7363834422657952,
+      "precision_ci": [
+       0.6935454927926983,
+       0.7761447938716788
+      ],
+      "recall": 0.9684813753581661,
+      "recall_ci": [
+       0.9443052693209916,
+       0.9841630851712403
+      ],
+      "f1": 0.8366336633663366,
+      "failure_rate_flagged": 0.7363834422657952,
+      "failure_rate_unflagged": 0.2682926829268293,
+      "failure_rate_unflagged_ci": [
+       0.14221300334087128,
+       0.4294447052660821
+      ]
+     },
+     "20,000 rounds, rare reward": {
+      "n": 500,
+      "tp": 69,
+      "fp": 77,
+      "fn": 69,
+      "tn": 285,
+      "flagged_share": 0.292,
+      "failure_rate": 0.276,
+      "precision": 0.4726027397260274,
+      "precision_ci": [
+       0.38949702028605016,
+       0.55684269148736
+      ],
+      "recall": 0.5,
+      "recall_ci": [
+       0.4137578656375671,
+       0.5862421343624329
+      ],
+      "f1": 0.4859154929577465,
+      "failure_rate_flagged": 0.4726027397260274,
+      "failure_rate_unflagged": 0.19491525423728814,
+      "failure_rate_unflagged_ci": [
+       0.15493940921019522,
+       0.24008035986609239
+      ]
+     }
+    }
+   },
+   "unreliable": {
+    "target": "robust",
+    "failure_rate": 0.229,
+    "chosen": "predicted relative standard error",
+    "rule": {
+     "primary": {
+      "name": "predicted relative standard error",
+      "score": "rse",
+      "side": "above",
+      "threshold": 0.0425
+     },
+     "secondary": null
+    },
+    "families": {
+     "effective rounds + clipped share": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "effective rounds",
+        "score": "ess",
+        "side": "below",
+        "threshold": 375.0
+       },
+       "secondary": {
+        "name": "clipped share",
+        "score": "clipped_share",
+        "side": "above",
+        "threshold": 0.001
+       }
+      },
+      "n": 4000,
+      "tp": 603,
+      "fp": 765,
+      "fn": 313,
+      "tn": 2319,
+      "flagged_share": 0.342,
+      "failure_rate": 0.229,
+      "precision": 0.4407894736842105,
+      "precision_ci": [
+       0.41426602562415765,
+       0.4675677825798681
+      ],
+      "recall": 0.6582969432314411,
+      "recall_ci": [
+       0.6265659467458489,
+       0.6890058468337301
+      ],
+      "f1": 0.5280210157618214,
+      "failure_rate_flagged": 0.4407894736842105,
+      "failure_rate_unflagged": 0.1189209726443769,
+      "failure_rate_unflagged_ci": [
+       0.10679360963032901,
+       0.13190291933439743
+      ]
+     },
+     "effective rounds + clipped rounds": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "effective rounds",
+        "score": "ess",
+        "side": "below",
+        "threshold": 375.0
+       },
+       "secondary": {
+        "name": "clipped rounds",
+        "score": "clipped_count",
+        "side": "above",
+        "threshold": 12.0
+       }
+      },
+      "n": 4000,
+      "tp": 606,
+      "fp": 768,
+      "fn": 310,
+      "tn": 2316,
+      "flagged_share": 0.3435,
+      "failure_rate": 0.229,
+      "precision": 0.4410480349344978,
+      "precision_ci": [
+       0.4145807929449547,
+       0.4677679078094354
+      ],
+      "recall": 0.6615720524017468,
+      "recall_ci": [
+       0.629901857941038,
+       0.6921989522861898
+      ],
+      "f1": 0.5292576419213973,
+      "failure_rate_flagged": 0.4410480349344978,
+      "failure_rate_unflagged": 0.11805026656511805,
+      "failure_rate_unflagged_ci": [
+       0.10594960869394635,
+       0.1310094896003828
+      ]
+     },
+     "effective rounds": {
+      "thresholds": 1,
+      "rule": {
+       "primary": {
+        "name": "effective rounds",
+        "score": "ess",
+        "side": "below",
+        "threshold": 375.0
+       },
+       "secondary": null
+      },
+      "n": 4000,
+      "tp": 603,
+      "fp": 765,
+      "fn": 313,
+      "tn": 2319,
+      "flagged_share": 0.342,
+      "failure_rate": 0.229,
+      "precision": 0.4407894736842105,
+      "precision_ci": [
+       0.41426602562415765,
+       0.4675677825798681
+      ],
+      "recall": 0.6582969432314411,
+      "recall_ci": [
+       0.6265659467458489,
+       0.6890058468337301
+      ],
+      "f1": 0.5280210157618214,
+      "failure_rate_flagged": 0.4407894736842105,
+      "failure_rate_unflagged": 0.1189209726443769,
+      "failure_rate_unflagged_ci": [
+       0.10679360963032901,
+       0.13190291933439743
+      ]
+     },
+     "effective rounds as a share of the log + clipped share": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "effective rounds as a share of the log",
+        "score": "ess_share",
+        "side": "below",
+        "threshold": 0.04
+       },
+       "secondary": {
+        "name": "clipped share",
+        "score": "clipped_share",
+        "side": "above",
+        "threshold": 0.0004
+       }
+      },
+      "n": 4000,
+      "tp": 590,
+      "fp": 758,
+      "fn": 326,
+      "tn": 2326,
+      "flagged_share": 0.337,
+      "failure_rate": 0.229,
+      "precision": 0.43768545994065283,
+      "precision_ci": [
+       0.4109916111381266,
+       0.46465154509634665
+      ],
+      "recall": 0.6441048034934498,
+      "recall_ci": [
+       0.6121289261732068,
+       0.6751504211070477
+      ],
+      "f1": 0.5212014134275619,
+      "failure_rate_flagged": 0.43768545994065283,
+      "failure_rate_unflagged": 0.1229260935143288,
+      "failure_rate_unflagged_ci": [
+       0.1106620260694652,
+       0.13602909458299886
+      ]
+     },
+     "effective rounds as a share of the log + clipped rounds": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "effective rounds as a share of the log",
+        "score": "ess_share",
+        "side": "below",
+        "threshold": 0.07
+       },
+       "secondary": {
+        "name": "clipped rounds",
+        "score": "clipped_count",
+        "side": "above",
+        "threshold": 1.0
+       }
+      },
+      "n": 4000,
+      "tp": 658,
+      "fp": 1275,
+      "fn": 258,
+      "tn": 1809,
+      "flagged_share": 0.48325,
+      "failure_rate": 0.229,
+      "precision": 0.3404035178479048,
+      "precision_ci": [
+       0.31927667943854987,
+       0.36201564061467795
+      ],
+      "recall": 0.7183406113537117,
+      "recall_ci": [
+       0.6879951928202992,
+       0.7472745190154901
+      ],
+      "f1": 0.46191646191646196,
+      "failure_rate_flagged": 0.3404035178479048,
+      "failure_rate_unflagged": 0.12481857764876633,
+      "failure_rate_unflagged_ci": [
+       0.11086788203146829,
+       0.13984265738872953
+      ]
+     },
+     "effective rounds as a share of the log": {
+      "thresholds": 1,
+      "rule": {
+       "primary": {
+        "name": "effective rounds as a share of the log",
+        "score": "ess_share",
+        "side": "below",
+        "threshold": 0.1
+       },
+       "secondary": null
+      },
+      "n": 4000,
+      "tp": 645,
+      "fp": 1284,
+      "fn": 271,
+      "tn": 1800,
+      "flagged_share": 0.48225,
+      "failure_rate": 0.229,
+      "precision": 0.3343701399688958,
+      "precision_ci": [
+       0.3133231085570566,
+       0.355921888221801
+      ],
+      "recall": 0.7041484716157205,
+      "recall_ci": [
+       0.6734219174762764,
+       0.7335557166697335
+      ],
+      "f1": 0.453427065026362,
+      "failure_rate_flagged": 0.3343701399688958,
+      "failure_rate_unflagged": 0.13085465958474168,
+      "failure_rate_unflagged_ci": [
+       0.11661898628283962,
+       0.14614393402477951
+      ]
+     },
+     "predicted relative standard error + clipped share": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "predicted relative standard error",
+        "score": "rse",
+        "side": "above",
+        "threshold": 0.0425
+       },
+       "secondary": {
+        "name": "clipped share",
+        "score": "clipped_share",
+        "side": "above",
+        "threshold": 0.002
+       }
+      },
+      "n": 4000,
+      "tp": 644,
+      "fp": 542,
+      "fn": 272,
+      "tn": 2542,
+      "flagged_share": 0.2965,
+      "failure_rate": 0.229,
+      "precision": 0.5430016863406408,
+      "precision_ci": [
+       0.5141523725198374,
+       0.5716372705412252
+      ],
+      "recall": 0.7030567685589519,
+      "recall_ci": [
+       0.6723023287931168,
+       0.7324989870474172
+      ],
+      "f1": 0.6127497621313035,
+      "failure_rate_flagged": 0.5430016863406408,
+      "failure_rate_unflagged": 0.09665955934612651,
+      "failure_rate_unflagged_ci": [
+       0.08598780206778545,
+       0.10817833721998595
+      ]
+     },
+     "predicted relative standard error + clipped rounds": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "predicted relative standard error",
+        "score": "rse",
+        "side": "above",
+        "threshold": 0.0425
+       },
+       "secondary": {
+        "name": "clipped rounds",
+        "score": "clipped_count",
+        "side": "above",
+        "threshold": 13.0
+       }
+      },
+      "n": 4000,
+      "tp": 638,
+      "fp": 533,
+      "fn": 278,
+      "tn": 2551,
+      "flagged_share": 0.29275,
+      "failure_rate": 0.229,
+      "precision": 0.5448334756618275,
+      "precision_ci": [
+       0.5158015799119342,
+       0.5736396576293523
+      ],
+      "recall": 0.6965065502183406,
+      "recall_ci": [
+       0.6655890026433215,
+       0.7261543904142156
+      ],
+      "f1": 0.6114039290848107,
+      "failure_rate_flagged": 0.5448334756618275,
+      "failure_rate_unflagged": 0.09826793920113114,
+      "failure_rate_unflagged_ci": [
+       0.08754175825402714,
+       0.10983311879239267
+      ]
+     },
+     "predicted relative standard error": {
+      "thresholds": 1,
+      "rule": {
+       "primary": {
+        "name": "predicted relative standard error",
+        "score": "rse",
+        "side": "above",
+        "threshold": 0.0425
+       },
+       "secondary": null
+      },
+      "n": 4000,
+      "tp": 637,
+      "fp": 532,
+      "fn": 279,
+      "tn": 2552,
+      "flagged_share": 0.29225,
+      "failure_rate": 0.229,
+      "precision": 0.5449101796407185,
+      "precision_ci": [
+       0.5158532508924598,
+       0.5737406183253773
+      ],
+      "recall": 0.6954148471615721,
+      "recall_ci": [
+       0.6644708101758389,
+       0.7250962603197341
+      ],
+      "f1": 0.6110311750599521,
+      "failure_rate_flagged": 0.5449101796407185,
+      "failure_rate_unflagged": 0.09855174849876369,
+      "failure_rate_unflagged_ci": [
+       0.08781488433683984,
+       0.11012639842817805
+      ]
+     },
+     "predicted relative standard error of IPW + clipped share": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "predicted relative standard error of IPW",
+        "score": "rse_ipw",
+        "side": "above",
+        "threshold": 0.0625
+       },
+       "secondary": {
+        "name": "clipped share",
+        "score": "clipped_share",
+        "side": "above",
+        "threshold": 0.0012
+       }
+      },
+      "n": 4000,
+      "tp": 680,
+      "fp": 725,
+      "fn": 236,
+      "tn": 2359,
+      "flagged_share": 0.35125,
+      "failure_rate": 0.229,
+      "precision": 0.48398576512455516,
+      "precision_ci": [
+       0.45755559625541903,
+       0.5104830273971919
+      ],
+      "recall": 0.74235807860262,
+      "recall_ci": [
+       0.7127398362064805,
+       0.7704084851645817
+      ],
+      "f1": 0.5859543300301594,
+      "failure_rate_flagged": 0.48398576512455516,
+      "failure_rate_unflagged": 0.09094412331406551,
+      "failure_rate_unflagged_ci": [
+       0.08015491944057887,
+       0.10266615978535953
+      ]
+     },
+     "predicted relative standard error of IPW + clipped rounds": {
+      "thresholds": 2,
+      "rule": {
+       "primary": {
+        "name": "predicted relative standard error of IPW",
+        "score": "rse_ipw",
+        "side": "above",
+        "threshold": 0.0625
+       },
+       "secondary": {
+        "name": "clipped rounds",
+        "score": "clipped_count",
+        "side": "above",
+        "threshold": 12.0
+       }
+      },
+      "n": 4000,
+      "tp": 680,
+      "fp": 725,
+      "fn": 236,
+      "tn": 2359,
+      "flagged_share": 0.35125,
+      "failure_rate": 0.229,
+      "precision": 0.48398576512455516,
+      "precision_ci": [
+       0.45755559625541903,
+       0.5104830273971919
+      ],
+      "recall": 0.74235807860262,
+      "recall_ci": [
+       0.7127398362064805,
+       0.7704084851645817
+      ],
+      "f1": 0.5859543300301594,
+      "failure_rate_flagged": 0.48398576512455516,
+      "failure_rate_unflagged": 0.09094412331406551,
+      "failure_rate_unflagged_ci": [
+       0.08015491944057887,
+       0.10266615978535953
+      ]
+     },
+     "predicted relative standard error of IPW": {
+      "thresholds": 1,
+      "rule": {
+       "primary": {
+        "name": "predicted relative standard error of IPW",
+        "score": "rse_ipw",
+        "side": "above",
+        "threshold": 0.0625
+       },
+       "secondary": null
+      },
+      "n": 4000,
+      "tp": 680,
+      "fp": 725,
+      "fn": 236,
+      "tn": 2359,
+      "flagged_share": 0.35125,
+      "failure_rate": 0.229,
+      "precision": 0.48398576512455516,
+      "precision_ci": [
+       0.45755559625541903,
+       0.5104830273971919
+      ],
+      "recall": 0.74235807860262,
+      "recall_ci": [
+       0.7127398362064805,
+       0.7704084851645817
+      ],
+      "f1": 0.5859543300301594,
+      "failure_rate_flagged": 0.48398576512455516,
+      "failure_rate_unflagged": 0.09094412331406551,
+      "failure_rate_unflagged_ci": [
+       0.08015491944057887,
+       0.10266615978535953
+      ]
+     },
+     "clipped share": {
+      "thresholds": 1,
+      "rule": {
+       "primary": null,
+       "secondary": {
+        "name": "clipped share",
+        "score": "clipped_share",
+        "side": "above",
+        "threshold": 0.0004
+       }
+      },
+      "n": 4000,
+      "tp": 566,
+      "fp": 723,
+      "fn": 350,
+      "tn": 2361,
+      "flagged_share": 0.32225,
+      "failure_rate": 0.229,
+      "precision": 0.439100077579519,
+      "precision_ci": [
+       0.41178512224979696,
+       0.4666933646343852
+      ],
+      "recall": 0.6179039301310044,
+      "recall_ci": [
+       0.5855531936888825,
+       0.6494937940228568
+      ],
+      "f1": 0.5133786848072562,
+      "failure_rate_flagged": 0.439100077579519,
+      "failure_rate_unflagged": 0.12910365178900773,
+      "failure_rate_unflagged_ci": [
+       0.11670250819768346,
+       0.14231154567659998
+      ]
+     },
+     "clipped rounds": {
+      "thresholds": 1,
+      "rule": {
+       "primary": null,
+       "secondary": {
+        "name": "clipped rounds",
+        "score": "clipped_count",
+        "side": "above",
+        "threshold": 1.0
+       }
+      },
+      "n": 4000,
+      "tp": 637,
+      "fp": 1242,
+      "fn": 279,
+      "tn": 1842,
+      "flagged_share": 0.46975,
+      "failure_rate": 0.229,
+      "precision": 0.3390101117615753,
+      "precision_ci": [
+       0.3176055205917386,
+       0.36091840290853117
+      ],
+      "recall": 0.6954148471615721,
+      "recall_ci": [
+       0.6644708101758389,
+       0.7250962603197341
+      ],
+      "f1": 0.4558139534883721,
+      "failure_rate_flagged": 0.3390101117615753,
+      "failure_rate_unflagged": 0.13154172560113153,
+      "failure_rate_unflagged_ci": [
+       0.11743842816726065,
+       0.14667158360230798
+      ]
+     }
+    },
+    "by_condition": {
+     "1,000 rounds": {
+      "n": 500,
+      "tp": 199,
+      "fp": 135,
+      "fn": 39,
+      "tn": 127,
+      "flagged_share": 0.668,
+      "failure_rate": 0.476,
+      "precision": 0.5958083832335329,
+      "precision_ci": [
+       0.5410247720664888,
+       0.6488773536600593
+      ],
+      "recall": 0.8361344537815126,
+      "recall_ci": [
+       0.7828697428283136,
+       0.8808057198708432
+      ],
+      "f1": 0.6958041958041958,
+      "failure_rate_flagged": 0.5958083832335329,
+      "failure_rate_unflagged": 0.23493975903614459,
+      "failure_rate_unflagged_ci": [
+       0.17271306666430009,
+       0.30687939358117144
+      ]
+     },
+     "2,500 rounds": {
+      "n": 500,
+      "tp": 36,
+      "fp": 55,
+      "fn": 72,
+      "tn": 337,
+      "flagged_share": 0.182,
+      "failure_rate": 0.216,
+      "precision": 0.3956043956043956,
+      "precision_ci": [
+       0.2946048695546919,
+       0.5035961730266804
+      ],
+      "recall": 0.3333333333333333,
+      "recall_ci": [
+       0.24554480269075193,
+       0.4305233364567404
+      ],
+      "f1": 0.3618090452261306,
+      "failure_rate_flagged": 0.3956043956043956,
+      "failure_rate_unflagged": 0.17603911980440098,
+      "failure_rate_unflagged_ci": [
+       0.14036492187593333,
+       0.21647886641880199
+      ]
+     },
+     "5,000 rounds": {
+      "n": 500,
+      "tp": 0,
+      "fp": 2,
+      "fn": 29,
+      "tn": 469,
+      "flagged_share": 0.004,
+      "failure_rate": 0.058,
+      "precision": 0.0,
+      "precision_ci": [
+       0.0,
+       0.841886116991581
+      ],
+      "recall": 0.0,
+      "recall_ci": [
+       0.0,
+       0.11944486906950269
+      ],
+      "f1": 0.0,
+      "failure_rate_flagged": 0.0,
+      "failure_rate_unflagged": 0.05823293172690763,
+      "failure_rate_unflagged_ci": [
+       0.03934263597948401,
+       0.08256419828172201
+      ]
+     },
+     "10,000 rounds": {
+      "n": 500,
+      "tp": 0,
+      "fp": 0,
+      "fn": 7,
+      "tn": 493,
+      "flagged_share": 0.0,
+      "failure_rate": 0.014,
+      "precision": null,
+      "precision_ci": null,
+      "recall": 0.0,
+      "recall_ci": [
+       0.0,
+       0.40961639722500337
+      ],
+      "f1": 0.0,
+      "failure_rate_flagged": null,
+      "failure_rate_unflagged": 0.014,
+      "failure_rate_unflagged_ci": [
+       0.005646761070324431,
+       0.028631616183336053
+      ]
+     },
+     "20,000 rounds": {
+      "n": 500,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 500,
+      "flagged_share": 0.0,
+      "failure_rate": 0.0,
+      "precision": null,
+      "precision_ci": null,
+      "recall": null,
+      "recall_ci": null,
+      "f1": 0.0,
+      "failure_rate_flagged": null,
+      "failure_rate_unflagged": 0.0,
+      "failure_rate_unflagged_ci": [
+       0.0,
+       0.007350610051907784
+      ]
+     },
+     "5,000 rounds, rarer reward": {
+      "n": 500,
+      "tp": 82,
+      "fp": 80,
+      "fn": 67,
+      "tn": 271,
+      "flagged_share": 0.324,
+      "failure_rate": 0.298,
+      "precision": 0.5061728395061729,
+      "precision_ci": [
+       0.42660966711735077,
+       0.5855060738092118
+      ],
+      "recall": 0.5503355704697986,
+      "recall_ci": [
+       0.46679009089702334,
+       0.6318394021869805
+      ],
+      "f1": 0.527331189710611,
+      "failure_rate_flagged": 0.5061728395061729,
+      "failure_rate_unflagged": 0.19822485207100593,
+      "failure_rate_unflagged_ci": [
+       0.1570523550718691,
+       0.24477602242161012
+      ]
+     },
+     "5,000 rounds, rare reward": {
+      "n": 500,
+      "tp": 278,
+      "fp": 187,
+      "fn": 10,
+      "tn": 25,
+      "flagged_share": 0.93,
+      "failure_rate": 0.576,
+      "precision": 0.5978494623655914,
+      "precision_ci": [
+       0.5517010465122376,
+       0.6427452359374813
+      ],
+      "recall": 0.9652777777777778,
+      "recall_ci": [
+       0.937073210163269,
+       0.983226077410555
+      ],
+      "f1": 0.7383798140770252,
+      "failure_rate_flagged": 0.5978494623655914,
+      "failure_rate_unflagged": 0.2857142857142857,
+      "failure_rate_unflagged_ci": [
+       0.1463547452790593,
+       0.46304464455442
+      ]
+     },
+     "20,000 rounds, rare reward": {
+      "n": 500,
+      "tp": 42,
+      "fp": 73,
+      "fn": 55,
+      "tn": 330,
+      "flagged_share": 0.23,
+      "failure_rate": 0.194,
+      "precision": 0.3652173913043478,
+      "precision_ci": [
+       0.2774204011248112,
+       0.4601384957476858
+      ],
+      "recall": 0.4329896907216495,
+      "recall_ci": [
+       0.33269224366061584,
+       0.5374903424047164
+      ],
+      "f1": 0.3962264150943396,
+      "failure_rate_flagged": 0.3652173913043478,
+      "failure_rate_unflagged": 0.14285714285714285,
+      "failure_rate_unflagged_ci": [
+       0.10946663470118993,
+       0.18185483990597368
+      ]
+     }
+    }
+   }
+  },
+  "auc": {
+   "any": {
+    "effective rounds": 0.8075494086523498,
+    "effective rounds as a share of the log": 0.6862274354186119,
+    "predicted relative standard error": 0.8061310820624547,
+    "predicted relative standard error of IPW": 0.8321013590621433,
+    "clipped share": 0.7432342566656293,
+    "clipped rounds": 0.674973544973545
+   },
+   "robust": {
+    "effective rounds": 0.7729710748248461,
+    "effective rounds as a share of the log": 0.6955355575190163,
+    "predicted relative standard error": 0.8616871697279663,
+    "predicted relative standard error of IPW": 0.8386778640567742,
+    "clipped share": 0.7429228685595184,
+    "clipped rounds": 0.6835629308050001
+   }
+  },
+  "criterion": "highest F1 over all conditions pooled; one threshold unless a second adds more than 0.01"
+ },
+ "estimators": {
+  "naive": {
+   "rmse": {
+    "value": 0.026296757475522275,
+    "low": 0.025833861244767064,
+    "high": 0.026749174843568757,
+    "n_groups": 200
+   },
+   "bias": {
+    "value": 0.02530250580149322,
+    "low": 0.024805701277152956,
+    "high": 0.025797226649473277,
+    "n_groups": 200
+   },
+   "mean_abs_error": {
+    "value": 0.02530250580149322,
+    "low": 0.024797044790678263,
+    "high": 0.02579286895792878,
+    "n_groups": 200
+   },
+   "mean_relative_error": {
+    "value": 0.03383050152379825,
+    "low": 0.03310886566186055,
+    "high": 0.034613147087811984,
+    "n_groups": 200
+   },
+   "failure": {
+    "rate": 0.075,
+    "k": 75,
+    "n": 1000,
+    "low": 0.059446128211263154,
+    "high": 0.09310844696149914
+   },
+   "estimates_not_a_number": 0,
+   "intervals_missing": 0,
+   "coverage": {
+    "rate": 0.017,
+    "k": 17,
+    "n": 1000,
+    "low": 0.009933512592716534,
+    "high": 0.027079496864851366
+   },
+   "coverage_by_seed": {
+    "value": 0.017,
+    "low": 0.01,
+    "high": 0.026,
+    "n_groups": 200
+   },
+   "coverage_design_effect": {
+    "icc": -0.016343207354443362,
+    "design_effect": 0.9346271705822266,
+    "mean_group_size": 5.0
+   },
+   "mean_width": 0.022610585000000023,
+   "by_round": [
+    {
+     "round": 1,
+     "rmse": {
+      "value": 0.02982205938503951,
+      "low": 0.028858439268218593,
+      "high": 0.03069795766802606,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.04146551903859612,
+     "coverage": {
+      "rate": 0.005,
+      "k": 1,
+      "n": 200,
+      "low": 0.00012658102786701836,
+      "high": 0.02754189845720562
+     },
+     "mean_width": 0.024469375000000026,
+     "failure": {
+      "rate": 0.205,
+      "k": 41,
+      "n": 200,
+      "low": 0.1513105719955195,
+      "high": 0.26765392078528516
+     }
+    },
+    {
+     "round": 2,
+     "rmse": {
+      "value": 0.028216415066514795,
+      "low": 0.027292973493332116,
+      "high": 0.029106320294406397,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.03767427283618269,
+     "coverage": {
+      "rate": 0.005,
+      "k": 1,
+      "n": 200,
+      "low": 0.00012658102786701836,
+      "high": 0.02754189845720562
+     },
+     "mean_width": 0.02357555000000002,
+     "failure": {
+      "rate": 0.1,
+      "k": 20,
+      "n": 200,
+      "low": 0.06215936625406608,
+      "high": 0.1502127878677558
+     }
+    },
+    {
+     "round": 3,
+     "rmse": {
+      "value": 0.025391925314545653,
+      "low": 0.02437873659753706,
+      "high": 0.026419633152993473,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.03229156069453345,
+     "coverage": {
+      "rate": 0.03,
+      "k": 6,
+      "n": 200,
+      "low": 0.011087455672254774,
+      "high": 0.064150626705027
+     },
+     "mean_width": 0.022606175000000017,
+     "failure": {
+      "rate": 0.045,
+      "k": 9,
+      "n": 200,
+      "low": 0.020780422227004353,
+      "high": 0.08370268807585404
+     }
+    },
+    {
+     "round": 4,
+     "rmse": {
+      "value": 0.024496526878926443,
+      "low": 0.023696930537075916,
+      "high": 0.025396173611799584,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.03029031531723212,
+     "coverage": {
+      "rate": 0.015,
+      "k": 3,
+      "n": 200,
+      "low": 0.00310410762155351,
+      "high": 0.0432082819177126
+     },
+     "mean_width": 0.021691350000000026,
+     "failure": {
+      "rate": 0.015,
+      "k": 3,
+      "n": 200,
+      "low": 0.00310410762155351,
+      "high": 0.0432082819177126
+     }
+    },
+    {
+     "round": 5,
+     "rmse": {
+      "value": 0.022961843635738114,
+      "low": 0.0221172452195923,
+      "high": 0.023857007504874336,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.027430839732446862,
+     "coverage": {
+      "rate": 0.03,
+      "k": 6,
+      "n": 200,
+      "low": 0.011087455672254774,
+      "high": 0.064150626705027
+     },
+     "mean_width": 0.020710475000000023,
+     "failure": {
+      "rate": 0.01,
+      "k": 2,
+      "n": 200,
+      "low": 0.001213349013736031,
+      "high": 0.035654668397239776
+     }
+    }
+   ],
+   "rmse_growth_last_over_first": {
+    "value": 0.7699617031564601,
+    "low": 0.7331098103408222,
+    "high": 0.8075379260479463,
+    "n_groups": 200
+   },
+   "relative_error_slope_per_round": {
+    "value": -0.003545331613124912,
+    "low": -0.003913387857470359,
+    "high": -0.0031429187598983246,
+    "n_groups": 200
+   }
+  },
+  "dm": {
+   "rmse": {
+    "value": 0.012369196090173416,
+    "low": 0.011474170116684172,
+    "high": 0.013331708677762065,
+    "n_groups": 200
+   },
+   "bias": {
+    "value": -0.0006903779584029996,
+    "low": -0.0017556724194135794,
+    "high": 0.0003298715431074157,
+    "n_groups": 200
+   },
+   "mean_abs_error": {
+    "value": 0.009350199567887164,
+    "low": 0.008774542468114408,
+    "high": 0.009939387268292618,
+    "n_groups": 200
+   },
+   "mean_relative_error": {
+    "value": 0.012447426480205553,
+    "low": 0.011690506588344501,
+    "high": 0.013334282761801082,
+    "n_groups": 200
+   },
+   "failure": {
+    "rate": 0.013,
+    "k": 13,
+    "n": 1000,
+    "low": 0.006939617502851476,
+    "high": 0.022127803636778486
+   },
+   "estimates_not_a_number": 0,
+   "intervals_missing": 0,
+   "coverage": {
+    "rate": 0.396,
+    "k": 396,
+    "n": 1000,
+    "low": 0.3655323406437468,
+    "high": 0.42708184454887305
+   },
+   "coverage_by_seed": {
+    "value": 0.396,
+    "low": 0.367,
+    "high": 0.424,
+    "n_groups": 200
+   },
+   "coverage_design_effect": {
+    "icc": -0.0275818639798489,
+    "design_effect": 0.8896725440806044,
+    "mean_group_size": 5.0
+   },
+   "mean_width": 0.010982657383299116,
+   "by_round": [
+    {
+     "round": 1,
+     "rmse": {
+      "value": 0.010235277258017796,
+      "low": 0.008836731516205638,
+      "high": 0.011648336737458949,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.01085789532778547,
+     "coverage": {
+      "rate": 0.52,
+      "k": 104,
+      "n": 200,
+      "low": 0.4484123986605739,
+      "high": 0.5909860003619938
+     },
+     "mean_width": 0.012327302528170176,
+     "failure": {
+      "rate": 0.015,
+      "k": 3,
+      "n": 200,
+      "low": 0.00310410762155351,
+      "high": 0.0432082819177126
+     }
+    },
+    {
+     "round": 2,
+     "rmse": {
+      "value": 0.013530982294612297,
+      "low": 0.012221709120664623,
+      "high": 0.0148570091138378,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.014596972519475638,
+     "coverage": {
+      "rate": 0.365,
+      "k": 73,
+      "n": 200,
+      "low": 0.29823342636701194,
+      "high": 0.4358340297899972
+     },
+     "mean_width": 0.011505203890537583,
+     "failure": {
+      "rate": 0.01,
+      "k": 2,
+      "n": 200,
+      "low": 0.001213349013736031,
+      "high": 0.035654668397239776
+     }
+    },
+    {
+     "round": 3,
+     "rmse": {
+      "value": 0.012210366434953575,
+      "low": 0.010652843066510901,
+      "high": 0.013627644326839905,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.012469214515374307,
+     "coverage": {
+      "rate": 0.385,
+      "k": 77,
+      "n": 200,
+      "low": 0.3172245253628677,
+      "high": 0.4562386927831452
+     },
+     "mean_width": 0.011011480300323298,
+     "failure": {
+      "rate": 0.01,
+      "k": 2,
+      "n": 200,
+      "low": 0.001213349013736031,
+      "high": 0.035654668397239776
+     }
+    },
+    {
+     "round": 4,
+     "rmse": {
+      "value": 0.012640224421054778,
+      "low": 0.010918785873414074,
+      "high": 0.014377256746013253,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.012266000617374954,
+     "coverage": {
+      "rate": 0.365,
+      "k": 73,
+      "n": 200,
+      "low": 0.29823342636701194,
+      "high": 0.4358340297899972
+     },
+     "mean_width": 0.010359193398947397,
+     "failure": {
+      "rate": 0.02,
+      "k": 4,
+      "n": 200,
+      "low": 0.00547556587955645,
+      "high": 0.05041360908989629
+     }
+    },
+    {
+     "round": 5,
+     "rmse": {
+      "value": 0.012971829296199066,
+      "low": 0.011184880635204859,
+      "high": 0.014824203194280095,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.012047049421017397,
+     "coverage": {
+      "rate": 0.345,
+      "k": 69,
+      "n": 200,
+      "low": 0.27936547597156597,
+      "high": 0.4153072390103893
+     },
+     "mean_width": 0.00971010679851713,
+     "failure": {
+      "rate": 0.01,
+      "k": 2,
+      "n": 200,
+      "low": 0.001213349013736031,
+      "high": 0.035654668397239776
+     }
+    }
+   ],
+   "rmse_growth_last_over_first": {
+    "value": 1.2673647199969689,
+    "low": 1.04482720408637,
+    "high": 1.54351545230516,
+    "n_groups": 200
+   },
+   "relative_error_slope_per_round": {
+    "value": 4.733628436316504e-06,
+    "low": -0.0005031896242887004,
+    "high": 0.000507291522823537,
+    "n_groups": 200
+   },
+   "spearman": {
+    "value": 0.9980714285714287,
+    "low": 0.9972857142857143,
+    "high": 0.9988580357142858,
+    "n_groups": 200
+   },
+   "spearman_min": 0.9642857142857145,
+   "spearman_perfect_share": 0.946,
+   "picks_best_policy": {
+    "rate": 1.0,
+    "k": 1000,
+    "n": 1000,
+    "low": 0.9963179161031344,
+    "high": 1.0
+   }
+  },
+  "ipw": {
+   "rmse": {
+    "value": 0.03522751303585931,
+    "low": 0.03291607596529974,
+    "high": 0.03743940158531806,
+    "n_groups": 200
+   },
+   "bias": {
+    "value": -0.011126094728192697,
+    "low": -0.013176449116352663,
+    "high": -0.009051990650239844,
+    "n_groups": 200
+   },
+   "mean_abs_error": {
+    "value": 0.02636972158200318,
+    "low": 0.024911538021096507,
+    "high": 0.027956188039081564,
+    "n_groups": 200
+   },
+   "mean_relative_error": {
+    "value": 0.0345702311717112,
+    "low": 0.03256507203250478,
+    "high": 0.03664999057007381,
+    "n_groups": 200
+   },
+   "failure": {
+    "rate": 0.235,
+    "k": 235,
+    "n": 1000,
+    "low": 0.2090323580446216,
+    "high": 0.26253766543135415
+   },
+   "estimates_not_a_number": 0,
+   "intervals_missing": 0,
+   "coverage": {
+    "rate": 0.915,
+    "k": 915,
+    "n": 1000,
+    "low": 0.8959680142216228,
+    "high": 0.9315427212290098
+   },
+   "coverage_by_seed": {
+    "value": 0.915,
+    "low": 0.899,
+    "high": 0.932,
+    "n_groups": 200
+   },
+   "coverage_design_effect": {
+    "icc": -0.02124404508307844,
+    "design_effect": 0.9150238196676862,
+    "mean_group_size": 5.0
+   },
+   "mean_width": 0.11650139780245693,
+   "by_round": [
+    {
+     "round": 1,
+     "rmse": {
+      "value": 0.02238648125188818,
+      "low": 0.01949363122921619,
+      "high": 0.02524005704730323,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.024108358532174065,
+     "coverage": {
+      "rate": 0.94,
+      "k": 188,
+      "n": 200,
+      "low": 0.8975381686916755,
+      "high": 0.9686160461065165
+     },
+     "mean_width": 0.08202909585326842,
+     "failure": {
+      "rate": 0.08,
+      "k": 16,
+      "n": 200,
+      "low": 0.046417608399822556,
+      "high": 0.12666485602208166
+     }
+    },
+    {
+     "round": 2,
+     "rmse": {
+      "value": 0.02635722209365964,
+      "low": 0.023883341708755692,
+      "high": 0.02866062907655722,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.0289478230848781,
+     "coverage": {
+      "rate": 0.94,
+      "k": 188,
+      "n": 200,
+      "low": 0.8975381686916755,
+      "high": 0.9686160461065165
+     },
+     "mean_width": 0.09933348917409682,
+     "failure": {
+      "rate": 0.155,
+      "k": 31,
+      "n": 200,
+      "low": 0.10780940010409655,
+      "high": 0.21273764321570593
+     }
+    },
+    {
+     "round": 3,
+     "rmse": {
+      "value": 0.02981965973864025,
+      "low": 0.026859153207983932,
+      "high": 0.032879365717261404,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.03129162804615173,
+     "coverage": {
+      "rate": 0.945,
+      "k": 189,
+      "n": 200,
+      "low": 0.9037223555660872,
+      "high": 0.9722277454479935
+     },
+     "mean_width": 0.11406359510398094,
+     "failure": {
+      "rate": 0.22,
+      "k": 44,
+      "n": 200,
+      "low": 0.16463606131178593,
+      "high": 0.2838612473135075
+     }
+    },
+    {
+     "round": 4,
+     "rmse": {
+      "value": 0.039655738854046656,
+      "low": 0.0354068410359513,
+      "high": 0.043545433328388,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.040241348609217686,
+     "coverage": {
+      "rate": 0.91,
+      "k": 182,
+      "n": 200,
+      "low": 0.8614917915261779,
+      "high": 0.9457857455439036
+     },
+     "mean_width": 0.13539941613136114,
+     "failure": {
+      "rate": 0.31,
+      "k": 62,
+      "n": 200,
+      "low": 0.24665803744172585,
+      "high": 0.3790770405203258
+     }
+    },
+    {
+     "round": 5,
+     "rmse": {
+      "value": 0.050470198564439184,
+      "low": 0.0451577848643329,
+      "high": 0.05599430031182962,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.04826199758613444,
+     "coverage": {
+      "rate": 0.84,
+      "k": 168,
+      "n": 200,
+      "low": 0.7817009846486592,
+      "high": 0.8879125023541982
+     },
+     "mean_width": 0.15168139274957734,
+     "failure": {
+      "rate": 0.41,
+      "k": 82,
+      "n": 200,
+      "low": 0.3411306456714677,
+      "high": 0.4815784147872211
+     }
+    }
+   ],
+   "rmse_growth_last_over_first": {
+    "value": 2.254494486943199,
+    "low": 1.9023632315194539,
+    "high": 2.6820617197004966,
+    "n_groups": 200
+   },
+   "relative_error_slope_per_round": {
+    "value": 0.005960080363226035,
+    "low": 0.004670745336200302,
+    "high": 0.007269958129778229,
+    "n_groups": 200
+   },
+   "spearman": {
+    "value": 0.9605714285714287,
+    "low": 0.9556071428571431,
+    "high": 0.9654285714285715,
+    "n_groups": 200
+   },
+   "spearman_min": 0.07142857142857144,
+   "spearman_perfect_share": 0.525,
+   "picks_best_policy": {
+    "rate": 0.82,
+    "k": 820,
+    "n": 1000,
+    "low": 0.7947575059722134,
+    "high": 0.843341898328986
+   }
+  },
+  "snipw": {
+   "rmse": {
+    "value": 0.020644245117100488,
+    "low": 0.019450554171577518,
+    "high": 0.021887713351614418,
+    "n_groups": 200
+   },
+   "bias": {
+    "value": 0.0020592040851061975,
+    "low": 0.0008572931727737347,
+    "high": 0.0032124011266677784,
+    "n_groups": 200
+   },
+   "mean_abs_error": {
+    "value": 0.015751633502962263,
+    "low": 0.014870490885205033,
+    "high": 0.016625841525221608,
+    "n_groups": 200
+   },
+   "mean_relative_error": {
+    "value": 0.020770780243484326,
+    "low": 0.019562261006475963,
+    "high": 0.02196582126608253,
+    "n_groups": 200
+   },
+   "failure": {
+    "rate": 0.056,
+    "k": 56,
+    "n": 1000,
+    "low": 0.04257554968661718,
+    "high": 0.07210774628325273
+   },
+   "estimates_not_a_number": 0,
+   "intervals_missing": 0,
+   "coverage": {
+    "rate": 0.934,
+    "k": 934,
+    "n": 1000,
+    "low": 0.9167939495385973,
+    "high": 0.9485914339810815
+   },
+   "coverage_by_seed": {
+    "value": 0.934,
+    "low": 0.919,
+    "high": 0.948,
+    "n_groups": 200
+   },
+   "coverage_design_effect": {
+    "icc": -0.029198566541782198,
+    "design_effect": 0.8832057338328712,
+    "mean_group_size": 5.0
+   },
+   "mean_width": 0.0744642503701645,
+   "by_round": [
+    {
+     "round": 1,
+     "rmse": {
+      "value": 0.01442304576259815,
+      "low": 0.012736847686279036,
+      "high": 0.016081703548045893,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.01545278872274272,
+     "coverage": {
+      "rate": 0.925,
+      "k": 185,
+      "n": 200,
+      "low": 0.8793157746003387,
+      "high": 0.9574171962629073
+     },
+     "mean_width": 0.05662961360021607,
+     "failure": {
+      "rate": 0.035,
+      "k": 7,
+      "n": 200,
+      "low": 0.014185525898419248,
+      "high": 0.0707809983509772
+     }
+    },
+    {
+     "round": 2,
+     "rmse": {
+      "value": 0.018948336898301874,
+      "low": 0.01674138322037508,
+      "high": 0.021359751146567588,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.02048732153387875,
+     "coverage": {
+      "rate": 0.92,
+      "k": 184,
+      "n": 200,
+      "low": 0.8733351439779183,
+      "high": 0.9535823916001774
+     },
+     "mean_width": 0.06701497851039977,
+     "failure": {
+      "rate": 0.055,
+      "k": 11,
+      "n": 200,
+      "low": 0.02777225455200654,
+      "high": 0.09627764443391285
+     }
+    },
+    {
+     "round": 3,
+     "rmse": {
+      "value": 0.017645066608355034,
+      "low": 0.015935211982777937,
+      "high": 0.019245182629973767,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.018884318170859594,
+     "coverage": {
+      "rate": 0.955,
+      "k": 191,
+      "n": 200,
+      "low": 0.916297311924146,
+      "high": 0.9792195777729956
+     },
+     "mean_width": 0.07319054304612756,
+     "failure": {
+      "rate": 0.015,
+      "k": 3,
+      "n": 200,
+      "low": 0.00310410762155351,
+      "high": 0.0432082819177126
+     }
+    },
+    {
+     "round": 4,
+     "rmse": {
+      "value": 0.023478187868004586,
+      "low": 0.021046265418154634,
+      "high": 0.025881242556362077,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.02400886399153121,
+     "coverage": {
+      "rate": 0.945,
+      "k": 189,
+      "n": 200,
+      "low": 0.9037223555660872,
+      "high": 0.9722277454479935
+     },
+     "mean_width": 0.08306033206625624,
+     "failure": {
+      "rate": 0.07,
+      "k": 14,
+      "n": 200,
+      "low": 0.038795570429562824,
+      "high": 0.11465973353711054
+     }
+    },
+    {
+     "round": 5,
+     "rmse": {
+      "value": 0.02648182170498254,
+      "low": 0.02334906979475467,
+      "high": 0.029739079056721057,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.025020608798409335,
+     "coverage": {
+      "rate": 0.925,
+      "k": 185,
+      "n": 200,
+      "low": 0.8793157746003387,
+      "high": 0.9574171962629073
+     },
+     "mean_width": 0.09242578462782294,
+     "failure": {
+      "rate": 0.105,
+      "k": 21,
+      "n": 200,
+      "low": 0.06618122702871176,
+      "high": 0.15601870554750283
+     }
+    }
+   ],
+   "rmse_growth_last_over_first": {
+    "value": 1.836076938315984,
+    "low": 1.5619771725385156,
+    "high": 2.1797836877471557,
+    "n_groups": 200
+   },
+   "relative_error_slope_per_round": {
+    "value": 0.0022657182608985683,
+    "low": 0.0014643370627068213,
+    "high": 0.003012865269070733,
+    "n_groups": 200
+   },
+   "spearman": {
+    "value": 0.9880000000000001,
+    "low": 0.9859642857142857,
+    "high": 0.9899294642857145,
+    "n_groups": 200
+   },
+   "spearman_min": 0.6071428571428572,
+   "spearman_perfect_share": 0.789,
+   "picks_best_policy": {
+    "rate": 0.96,
+    "k": 960,
+    "n": 1000,
+    "low": 0.9459273031806316,
+    "high": 0.9712723747141092
+   }
+  },
+  "dr": {
+   "rmse": {
+    "value": 0.015486259497226493,
+    "low": 0.014584312027431672,
+    "high": 0.016402709212601275,
+    "n_groups": 200
+   },
+   "bias": {
+    "value": 0.0009440922121147239,
+    "low": -1.6931283793052827e-05,
+    "high": 0.0018820320722242572,
+    "n_groups": 200
+   },
+   "mean_abs_error": {
+    "value": 0.01197598259444094,
+    "low": 0.011306378745129068,
+    "high": 0.012641800338635394,
+    "n_groups": 200
+   },
+   "mean_relative_error": {
+    "value": 0.015829838774957354,
+    "low": 0.014948051561017124,
+    "high": 0.016736171326872315,
+    "n_groups": 200
+   },
+   "failure": {
+    "rate": 0.019,
+    "k": 19,
+    "n": 1000,
+    "low": 0.011477036993100945,
+    "high": 0.0295124016250978
+   },
+   "estimates_not_a_number": 0,
+   "intervals_missing": 0,
+   "coverage": {
+    "rate": 0.949,
+    "k": 949,
+    "n": 1000,
+    "low": 0.9334865384050652,
+    "high": 0.9617947632253139
+   },
+   "coverage_by_seed": {
+    "value": 0.949,
+    "low": 0.936,
+    "high": 0.962,
+    "n_groups": 200
+   },
+   "coverage_design_effect": {
+    "icc": -0.021814900105807004,
+    "design_effect": 0.912740399576772,
+    "mean_group_size": 5.0
+   },
+   "mean_width": 0.05937113734767259,
+   "by_round": [
+    {
+     "round": 1,
+     "rmse": {
+      "value": 0.011566207858683057,
+      "low": 0.010061414514053322,
+      "high": 0.01301336382265804,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.012589150447153568,
+     "coverage": {
+      "rate": 0.945,
+      "k": 189,
+      "n": 200,
+      "low": 0.9037223555660872,
+      "high": 0.9722277454479935
+     },
+     "mean_width": 0.04623614095079315,
+     "failure": {
+      "rate": 0.01,
+      "k": 2,
+      "n": 200,
+      "low": 0.001213349013736031,
+      "high": 0.035654668397239776
+     }
+    },
+    {
+     "round": 2,
+     "rmse": {
+      "value": 0.014398615199958716,
+      "low": 0.013054904220029966,
+      "high": 0.015678007399400787,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.015882838758653598,
+     "coverage": {
+      "rate": 0.945,
+      "k": 189,
+      "n": 200,
+      "low": 0.9037223555660872,
+      "high": 0.9722277454479935
+     },
+     "mean_width": 0.056287941923066714,
+     "failure": {
+      "rate": 0.015,
+      "k": 3,
+      "n": 200,
+      "low": 0.00310410762155351,
+      "high": 0.0432082819177126
+     }
+    },
+    {
+     "round": 3,
+     "rmse": {
+      "value": 0.014586286628889927,
+      "low": 0.01307110650676594,
+      "high": 0.016244085566253754,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.01525646495240462,
+     "coverage": {
+      "rate": 0.96,
+      "k": 192,
+      "n": 200,
+      "low": 0.922708031773984,
+      "high": 0.9825751910055194
+     },
+     "mean_width": 0.05874766910398607,
+     "failure": {
+      "rate": 0.015,
+      "k": 3,
+      "n": 200,
+      "low": 0.00310410762155351,
+      "high": 0.0432082819177126
+     }
+    },
+    {
+     "round": 4,
+     "rmse": {
+      "value": 0.01713628451810639,
+      "low": 0.015472308530772947,
+      "high": 0.01868820998666239,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.01733376472059973,
+     "coverage": {
+      "rate": 0.96,
+      "k": 192,
+      "n": 200,
+      "low": 0.922708031773984,
+      "high": 0.9825751910055194
+     },
+     "mean_width": 0.06565418167365344,
+     "failure": {
+      "rate": 0.025,
+      "k": 5,
+      "n": 200,
+      "low": 0.008166166190842514,
+      "high": 0.05737435112684586
+     }
+    },
+    {
+     "round": 5,
+     "rmse": {
+      "value": 0.018751316686164175,
+      "low": 0.016447652489074906,
+      "high": 0.02152211437597362,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.018086974995975263,
+     "coverage": {
+      "rate": 0.935,
+      "k": 187,
+      "n": 200,
+      "low": 0.8914127634961848,
+      "high": 0.9649392913430209
+     },
+     "mean_width": 0.06992975308686356,
+     "failure": {
+      "rate": 0.03,
+      "k": 6,
+      "n": 200,
+      "low": 0.011087455672254774,
+      "high": 0.064150626705027
+     }
+    }
+   ],
+   "rmse_growth_last_over_first": {
+    "value": 1.6212156062963252,
+    "low": 1.3540656984880373,
+    "high": 1.9527179719963919,
+    "n_groups": 200
+   },
+   "relative_error_slope_per_round": {
+    "value": 0.0012446575059589522,
+    "low": 0.000639495350061302,
+    "high": 0.001825175716564373,
+    "n_groups": 200
+   },
+   "spearman": {
+    "value": 0.9944642857142858,
+    "low": 0.9932142857142858,
+    "high": 0.9956428571428573,
+    "n_groups": 200
+   },
+   "spearman_min": 0.7857142857142859,
+   "spearman_perfect_share": 0.872,
+   "picks_best_policy": {
+    "rate": 0.979,
+    "k": 979,
+    "n": 1000,
+    "low": 0.9680776648195845,
+    "high": 0.9869548077096123
+   }
+  },
+  "dros": {
+   "rmse": {
+    "value": 0.011778827030874312,
+    "low": 0.01088481201655568,
+    "high": 0.012695073196226628,
+    "n_groups": 200
+   },
+   "bias": {
+    "value": -0.0009753265374669687,
+    "low": -0.001903838078787205,
+    "high": -5.235482814543098e-05,
+    "n_groups": 200
+   },
+   "mean_abs_error": {
+    "value": 0.008937364460636048,
+    "low": 0.00836132369212217,
+    "high": 0.009544101088264355,
+    "n_groups": 200
+   },
+   "mean_relative_error": {
+    "value": 0.011889361886594663,
+    "low": 0.011092850999580118,
+    "high": 0.012699621077514446,
+    "n_groups": 200
+   },
+   "failure": {
+    "rate": 0.007,
+    "k": 7,
+    "n": 1000,
+    "low": 0.0028188587596205245,
+    "high": 0.014369194978918632
+   },
+   "estimates_not_a_number": 0,
+   "intervals_missing": 0,
+   "coverage": {
+    "rate": 0.771,
+    "k": 771,
+    "n": 1000,
+    "low": 0.7436798486369471,
+    "high": 0.7967142301397079
+   },
+   "coverage_by_seed": {
+    "value": 0.771,
+    "low": 0.743,
+    "high": 0.798,
+    "n_groups": 200
+   },
+   "coverage_design_effect": {
+    "icc": 0.035419639861948904,
+    "design_effect": 1.1416785594477956,
+    "mean_group_size": 5.0
+   },
+   "mean_width": 0.026139618090854414,
+   "by_round": [
+    {
+     "round": 1,
+     "rmse": {
+      "value": 0.009365629833527813,
+      "low": 0.008283612737395911,
+      "high": 0.010463925969188237,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.0104858645846667,
+     "coverage": {
+      "rate": 0.895,
+      "k": 179,
+      "n": 200,
+      "low": 0.8439812944524971,
+      "high": 0.9338187729712882
+     },
+     "mean_width": 0.029214304600474646,
+     "failure": {
+      "rate": 0.0,
+      "k": 0,
+      "n": 200,
+      "low": 0.0,
+      "high": 0.01827534035513624
+     }
+    },
+    {
+     "round": 2,
+     "rmse": {
+      "value": 0.011723473305644426,
+      "low": 0.010727815143073229,
+      "high": 0.012857480041514706,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.01301561151023843,
+     "coverage": {
+      "rate": 0.755,
+      "k": 151,
+      "n": 200,
+      "low": 0.6893601341384012,
+      "high": 0.8129158739239981
+     },
+     "mean_width": 0.028019811306527965,
+     "failure": {
+      "rate": 0.0,
+      "k": 0,
+      "n": 200,
+      "low": 0.0,
+      "high": 0.01827534035513624
+     }
+    },
+    {
+     "round": 3,
+     "rmse": {
+      "value": 0.01175179252955032,
+      "low": 0.01032503574754532,
+      "high": 0.013249741363896082,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.011999847496663319,
+     "coverage": {
+      "rate": 0.765,
+      "k": 153,
+      "n": 200,
+      "low": 0.700038127352751,
+      "high": 0.8219292653993124
+     },
+     "mean_width": 0.02621876903813545,
+     "failure": {
+      "rate": 0.005,
+      "k": 1,
+      "n": 200,
+      "low": 0.00012658102786701836,
+      "high": 0.02754189845720562
+     }
+    },
+    {
+     "round": 4,
+     "rmse": {
+      "value": 0.012859219831356971,
+      "low": 0.01118049349376095,
+      "high": 0.01443575723080992,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.012505697653285136,
+     "coverage": {
+      "rate": 0.74,
+      "k": 148,
+      "n": 200,
+      "low": 0.6734222463428603,
+      "high": 0.7993151451236594
+     },
+     "mean_width": 0.024483971638202012,
+     "failure": {
+      "rate": 0.02,
+      "k": 4,
+      "n": 200,
+      "low": 0.00547556587955645,
+      "high": 0.05041360908989629
+     }
+    },
+    {
+     "round": 5,
+     "rmse": {
+      "value": 0.012848533778633806,
+      "low": 0.010968508507525624,
+      "high": 0.014987343263559355,
+      "n_groups": 200
+     },
+     "mean_relative_error": 0.011439788188119741,
+     "coverage": {
+      "rate": 0.7,
+      "k": 140,
+      "n": 200,
+      "low": 0.6313501245409987,
+      "high": 0.7626103559245527
+     },
+     "mean_width": 0.022761233870931985,
+     "failure": {
+      "rate": 0.01,
+      "k": 2,
+      "n": 200,
+      "low": 0.001213349013736031,
+      "high": 0.035654668397239776
+     }
+    }
+   ],
+   "rmse_growth_last_over_first": {
+    "value": 1.3718814438552356,
+    "low": 1.1223202288708474,
+    "high": 1.68445318274236,
+    "n_groups": 200
+   },
+   "relative_error_slope_per_round": {
+    "value": 0.0001397933349952785,
+    "low": -0.00032990077155244373,
+    "high": 0.0006302266821969032,
+    "n_groups": 200
+   },
+   "spearman": {
+    "value": 0.9980714285714287,
+    "low": 0.9972133928571429,
+    "high": 0.9988928571428571,
+    "n_groups": 200
+   },
+   "spearman_min": 0.9642857142857145,
+   "spearman_perfect_share": 0.946,
+   "picks_best_policy": {
+    "rate": 1.0,
+    "k": 1000,
+    "n": 1000,
+    "low": 0.9963179161031344,
+    "high": 1.0
+   }
+  }
+ },
+ "dependence_between_rounds": {
+  "mean_correlation": -0.01625514100838059,
+  "min_correlation": -0.12714802299686606,
+  "max_correlation": 0.06237604480332666,
+  "adjacent_rounds": -0.014824623347144432
+ },
+ "elapsed_seconds": 416.7
+}

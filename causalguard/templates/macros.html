@@ -1,0 +1,53 @@
+{# Form helpers shared by every page with a form. #}
+
+{% macro text_field(name, label, type='text', autocomplete=none, help=none, optional=false, value='', maxlength=none, placeholder=none) %}
+<div class="field" data-field="{{ name }}">
+  <label class="field__label" for="f-{{ name }}">{{ label }}{% if optional %} <span class="field__optional">(optional)</span>{% endif %}</label>
+  <input class="input" id="f-{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ value }}"
+         {%- if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %}
+         {%- if maxlength %} maxlength="{{ maxlength }}"{% endif %}
+         {%- if placeholder %} placeholder="{{ placeholder }}"{% endif %}
+         {%- if help %} aria-describedby="h-{{ name }}"{% endif %}>
+  {% if help %}<p class="field__help" id="h-{{ name }}">{{ help }}</p>{% endif %}
+  <p class="field__error" hidden></p>
+</div>
+{% endmacro %}
+
+{% macro param_field(p) %}
+<div class="field" data-field="{{ p.key }}"{% if p.show_if %} data-show-key="{{ p.show_if[0] }}" data-show-values="{{ p.show_if[1]|join(',') }}"{% endif %}>
+  <label class="field__label" for="f-{{ p.key }}">{{ p.label }}</label>
+  {% if p.kind == 'choice' %}
+  <select class="select" id="f-{{ p.key }}" name="{{ p.key }}"{% if p.help %} aria-describedby="h-{{ p.key }}"{% endif %}>
+    {% for value, label in p.choices %}
+    <option value="{{ value }}"{% if value == p.default|string %} selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  {% elif p.key == 'seed' %}
+  <div class="input-row">
+    <input class="input" id="f-{{ p.key }}" name="{{ p.key }}" type="number" inputmode="numeric" value="{{ p.default }}" min="{{ p.min|int }}" max="{{ p.max|int }}" step="1"{% if p.help %} aria-describedby="h-{{ p.key }}"{% endif %}>
+    <button class="btn" type="button" data-new-seed>New seed</button>
+  </div>
+  {% else %}
+  <input class="input" id="f-{{ p.key }}" name="{{ p.key }}" type="number" inputmode="{{ 'numeric' if p.kind == 'int' else 'decimal' }}"
+         value="{{ p.default }}" min="{{ p.min|int if p.kind == 'int' else p.min }}" max="{{ p.max|int if p.kind == 'int' else p.max }}" step="{{ p.step|int if p.kind == 'int' else p.step }}"
+         {%- if p.help %} aria-describedby="h-{{ p.key }}"{% endif %}>
+  {% endif %}
+  {% if p.help %}<p class="field__help" id="h-{{ p.key }}">{{ p.help }}</p>{% endif %}
+  <p class="field__error" hidden></p>
+</div>
+{% endmacro %}
+
+{% macro param_groups(groups, open=2) %}
+{% for group in groups %}
+<details class="group"{% if loop.index <= open %} open{% endif %} data-group="{{ group.name }}">
+  <summary>{{ group.name }}</summary>
+  <div class="group__body">
+    {% for p in group.params %}{{ param_field(p) }}{% endfor %}
+  </div>
+</details>
+{% endfor %}
+{% endmacro %}
+
+{% macro json_data(data, id='page-data') %}
+<script type="application/json" id="{{ id }}">{{ data|tojson }}</script>
+{% endmacro %}

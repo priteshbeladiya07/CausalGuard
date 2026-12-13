@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "macros.html" import json_data %}
+{% block title %}Run{% endblock %}
+
+{% block main %}
+<div class="wrap page-body run-page">
+  <p class="crumb small"><a href="{{ url_for('pages.runs') }}">Saved runs</a></p>
+  <div id="run-status" class="muted" role="status">Loading the run</div>
+  <div id="run-report" class="report"></div>
+  <div id="run-missing" class="empty" hidden>
+    <h2>This run is not available</h2>
+    <p>It may have been deleted, or its owner may have stopped sharing it. If it is yours, sign in to see it.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="{{ url_for('pages.lab') }}">Open the simulation lab</a>
+      {% if not user %}<a class="btn" href="{{ url_for('pages.sign_in', next=request.path) }}">Sign in</a>{% endif %}
+    </div>
+  </div>
+</div>
+{{ json_data({'slug': slug}) }}
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/run.js') }}?v={{ app_version }}"></script>
+{% endblock %}

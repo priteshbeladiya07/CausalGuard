@@ -1,0 +1,14 @@
+{% extends "tools/_tool.html" %}
+{% set open_groups = 2 %}
+{% block empty %}
+<h2>Plant a confounder and stress-test the result</h2>
+<p>Here the old policy can see a coin flip that the logs do not record. The coin also changes which actions pay off. The estimators are handed the propensity given the observed features only, so they are biased, and their intervals do not show it.</p>
+<p>The analysis asks one question: if each recorded propensity could be off by a factor of up to Γ in odds, how large must Γ be before the apparent improvement could disappear?</p>
+<p>The answer is a <strong>conservative bound</strong>, not a detector. It is the worst case over every way the propensities could be wrong, so it says how much hidden confounding the lift would survive in the worst case. With this tool's default settings it comes out low whether or not anything is hidden: on 200 simulated datasets with no confounder it was 1.5 or less every time. It tracks the size of the lift, so settings that give a larger lift give a larger Γ.</p>
+<ul class="plain-list">
+  <li>the Γ at which the lift could vanish in the worst case, with and without sampling noise</li>
+  <li>the range the estimate could take at every Γ</li>
+  <li>a check against the planted answer, which only a simulator can give</li>
+</ul>
+<p class="small muted">Open Bandit records its true propensities, so this test is meaningful in the synthetic world only.</p>
+{% endblock %}

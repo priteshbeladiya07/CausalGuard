@@ -1,0 +1,10 @@
+instance/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+data/
+results/figures/*.tmp
+.venv-obp/

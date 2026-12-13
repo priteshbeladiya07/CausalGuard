@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}Approach{% endblock %}
+{% block description %}The CausalGuard approach: the problem, the estimators, the minimum viable demo, stretch goals, novelty and evaluation plan.{% endblock %}
+
+{% block main %}
+<div class="wrap page-head">
+  <h1>The approach</h1>
+  <p class="lede">{{ project.problem }}: “{{ project.problem_title }}” {{ project.theme }}: {{ project.theme_inline }}. This page follows the Round 1 abstract section by section and says where each part runs on this site.</p>
+  <ul class="focus" aria-label="Focus of the project">
+    {% for item in project.focus %}<li class="tag">{{ item }}</li>{% endfor %}
+  </ul>
+</div>
+
+<div class="wrap page-body doc">
+  <nav class="doc__toc" aria-label="On this page">
+    <ol>
+      <li><a href="#problem">Problem and theme</a></li>
+      <li><a href="#challenge">Understanding of the challenge</a></li>
+      <li><a href="#approach">Proposed approach</a></li>
+      <li><a href="#mvp">Minimum viable</a></li>
+      <li><a href="#stretch">Stretch ambitions</a></li>
+      <li><a href="#novelty">Novelty</a></li>
+      <li><a href="#evaluation">Evaluation plan</a></li>
+      <li><a href="#feasibility">Feasibility and risks</a></li>
+    </ol>
+  </nav>
+
+  <div class="doc__body">
+    <section class="doc__section" id="problem">
+      <h2><span class="doc__number">1</span> Problem and theme chosen</h2>
+      <div class="prose">
+        <p>A deployed system decides which outcomes get logged, so the data used to judge it is not neutral. That is why claims like “the new model lifted clicks” so often fail on closer inspection.</p>
+        <p>The problem is interesting because the answer can be checked. In a simulator the true counterfactual can be computed, which shows exactly when an estimator fails. It suits a three-member team because it needs no GPU and runs on open-source Python tools.</p>
+      </div>
+    </section>
+
+    <section class="doc__section" id="challenge">
+      <h2><span class="doc__number">2</span> Understanding of the challenge</h2>
+      <div class="prose">
+        <p>Logged data show the outcome only of the action the old policy chose, never the alternative. Three effects make a naive before/after number wrong.</p>
+      </div>
+      <dl class="terms">
+        {% for effect in c.EFFECTS %}
+        <div><dt>{{ effect.name }}</dt><dd>{{ effect.text }}</dd></div>
+        {% endfor %}
+      </dl>
+      <div class="prose">
+        <p>Reweighting by propensities corrects this at the cost of variance, and it breaks when the new policy favours actions the old one rarely took: poor overlap. The hard part is not running an estimator but knowing when to trust it.</p>
+      </div>
+    </section>
+
+    <section class="doc__section" id="approach">
+      <h2><span class="doc__number">3</span> Proposed approach</h2>
+      <div class="prose"><p>One estimation pipeline, tested in two worlds. The <a href="{{ url_for('pages.architecture') }}">architecture diagram</a> shows how they share it.</p></div>
+      <div class="worlds">
+        {% for world in c.WORLDS %}
+        <article class="worlds__item panel">
+          <p><span class="tag {{ 'tag--truth' if loop.first else '' }}">{{ world.tag }}</span></p>
+          <h3>{{ world.name }}</h3>
+          <p>{{ world.text }}</p>
+          <p><a href="{{ url_for(world.endpoint) }}">{{ world.action }}</a></p>
+        </article>
+        {% endfor %}
+      </div>
+
+      <h3 class="doc__sub">Estimators</h3>
+      <div class="prose"><p>Six estimators in three families, preceded by overlap diagnostics: effective sample size and the weight distribution.</p></div>
+      <div class="table-scroll">
+        <table class="table estimators">
+          <caption class="visually-hidden">The six estimators</caption>
+          <thead><tr><th scope="col">Estimator</th><th scope="col">What it computes</th><th scope="col">When it holds up</th></tr></thead>
+          <tbody>
+            {% for family in c.ESTIMATOR_FAMILIES %}
+              {% for member in family.members %}
+              <tr>
+                <th scope="row">{{ member.name }}<span class="sub">{{ family.family }}</span></th>
+                <td class="formula">{{ member.formula }}</td>
+                <td>{{ member.text }}</td>
+              </tr>
+              {% endfor %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted formula-key">π<sub>e</sub> is the policy being evaluated, p the logged propensity, r the observed reward, q̂ the fitted reward model and w the importance weight.</p>
+
+      <h3 class="doc__sub">Uncertainty</h3>
+      <div class="prose"><p>Bootstrap intervals: logged rounds are resampled with replacement and every estimator is recomputed on each resample.</p></div>
+
+      <aside class="aside">
+        <h3>How this site runs it</h3>
+        <ul>
+          <li>The estimators are implemented directly in NumPy and scikit-learn, to the Open Bandit Pipeline's definitions. The site does not import <code>obp</code>, so it installs on current Python versions.</li>
+          <li>The reward model is cross-fitted: each round is predicted by a fit that never saw it.</li>
+          <li>IPW and DR cap weights at the square root of the number of logged rounds (71 for 5,000 rounds) unless you set a threshold. The cap grows with the log, so the bias it causes shrinks. DR with shrinkage chooses its shrinkage level with SLOPE from {{ shrinkage_grid|map('int')|map('string')|join(', ') }} or none.</li>
+          <li>The reliability flag asks how finely the log can pin a value down before any estimate is read: one standard error, as a share of the value, from the effective sample size and the spread of the logged rewards. That number is SNIPW's and DR's. IPW's is larger, because IPW also pays for the spread of the weights themselves: about twice as large when four rounds in five are rewarded. The flag turns to caution when IPW's is above {{ '%g'|format(thresholds.caution * 100) }}% and to unreliable when SNIPW's and DR's is above {{ '%g'|format(thresholds.unreliable * 100) }}%. Read this way it means the same for a small log and a large one, and for a common reward and a rare one; as a share of the log it did not. Fewer than 100 effective rounds, or a log with no reward at all, is always unreliable. The share of capped weights is shown beside the flag. The thresholds were chosen on calibration seeds and scored on others; the scores are in <code>RESULTS.md</code>.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="doc__section" id="mvp">
+      <h2><span class="doc__number">4</span> Minimum viable</h2>
+      <dl class="terms">
+        {% for item in c.MVP %}
+        <div><dt>{{ item.title }}</dt><dd>{{ item.text }}</dd></div>
+        {% endfor %}
+      </dl>
+      <div class="prose">
+        <p>Demoable by the deadline: a run that repeats on a fresh seed and plots naive, estimated and true values. A pilot on the Open Bandit Pipeline's synthetic data ({{ c.PILOT.seeds }} seeds, {{ '{:,}'.format(c.PILOT.rounds) }} logged rounds) already shows the gap: the naive average is off by <strong class="num">{{ '%.3f'|format(c.PILOT.naive_off_by) }}</strong> against a true value of <strong class="num">{{ '%.3f'|format(c.PILOT.true_value) }}</strong>, while DR is off by <strong class="num">{{ '%.3f'|format(c.PILOT.dr_off_by) }}</strong>.</p>
+        <p><a href="{{ url_for('pages.lab') }}">Run the naive-versus-estimate scenario in the lab</a></p>
+      </div>
+    </section>
+
+    <section class="doc__section" id="stretch">
+      <h2><span class="doc__number">5</span> Stretch ambitions</h2>
+      <div class="prose"><p>Both stretch goals are attempted, uncertainty first because the sensitivity analysis reuses its machinery.</p></div>
+      <dl class="terms terms--stretch">
+        {% for item in c.STRETCH %}
+        <div>
+          <dt>{{ item.title }} <span class="tag tag--stretch">Stretch goal</span></dt>
+          <dd>{{ item.text }}{% if loop.last %} Open Bandit logs its true propensities, so the synthetic world is where this test is meaningful.{% endif %}
+            <a href="{{ url_for(item.endpoint) }}">{{ 'See intervals in the lab' if loop.first else 'Run the Γ analysis' }}</a></dd>
+        </div>
+        {% endfor %}
+      </dl>
+    </section>
+
+    <section class="doc__section" id="novelty">
+      <h2><span class="doc__number">6</span> Novelty and differentiation</h2>
+      <div class="prose"><p>The obvious baseline is the standard Open Bandit Pipeline recipe: a static synthetic log, then IPW and DR. Three things are added.</p></div>
+      <ol class="numbered">
+        {% for item in c.NOVELTY %}
+        <li><h3>{{ item.title }}</h3><p>{{ item.text }} <a href="{{ url_for(item.endpoint) }}">{{ item.action }}</a></p></li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section class="doc__section" id="evaluation">
+      <h2><span class="doc__number">7</span> Evaluation plan</h2>
+      <dl class="terms">
+        {% for item in c.EVALUATION %}
+        <div><dt>{{ item.term }}</dt><dd>{{ item.text }}</dd></div>
+        {% endfor %}
+      </dl>
+      <div class="prose"><p><a href="{{ url_for('pages.benchmark') }}">Run the evaluation plan as a benchmark</a></p></div>
+    </section>
+
+    <section class="doc__section" id="feasibility">
+      <h2><span class="doc__number">8</span> Feasibility and risks</h2>
+      <div class="prose">
+        <p>The plan divides into three parallel workstreams. All work runs on a CPU with open-source Python tools (obp, scikit-learn, NumPy, matplotlib), so no special hardware is needed.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="table">
+          <caption class="visually-hidden">What could go wrong, and the answer to each risk</caption>
+          <thead><tr><th scope="col">What could go wrong</th><th scope="col">The answer</th></tr></thead>
+          <tbody>
+            {% for item in c.RISKS %}
+            <tr><th scope="row">{{ item.risk }}</th><td>{{ item.answer }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

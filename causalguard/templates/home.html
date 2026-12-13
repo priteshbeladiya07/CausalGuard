@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Did the policy actually work?{% endblock %}
+
+{% block main %}
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <h1 class="hero__title">Did the policy actually work, or did it just look like it did?</h1>
+      <p class="lede">A deployed system decides which outcomes get logged, so the data used to judge it is not neutral. CausalGuard estimates what a new policy would have earned on the very same rounds, puts an interval around the answer, and flags when the logs cannot support it.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="{{ url_for('pages.lab') }}">Open the simulation lab</a>      </div>
+    </div>
+
+    <div class="live panel" id="live" aria-live="polite">
+      <div class="live__head">
+        <h2 class="live__title">A check run just now on this server</h2>
+        <p class="live__setup">An old policy logs 5,000 rounds. A different model of similar quality replaces it while the mix of contexts drifts towards easier rounds.</p>
+      </div>
+      <div class="live__chart" id="live-chart"><p class="live__waiting muted">Running the check</p></div>
+      <p class="live__verdict" id="live-verdict" hidden></p>
+      <div class="live__foot">
+        <button class="btn btn--small" type="button" id="live-rerun">Run a fresh seed</button>
+        <a class="small" id="live-open" href="{{ url_for('pages.lab') }}">Open this seed in the lab</a>
+        <span class="small muted" id="live-meta"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Three reasons a before/after number is wrong</h2>
+    <p class="section__intro">Logged data show the outcome only of the action the old policy chose, never the alternative.</p>
+    <div class="effects">
+      {% for effect in effects %}
+      <div class="effects__item">
+        <h3>{{ effect.name }}</h3>
+        <p>{{ effect.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="pullline">Reweighting by propensities corrects this at the cost of variance, and it breaks when the new policy favours actions the old one rarely took. The hard part is not running an estimator but knowing when to trust it.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>One estimation pipeline, tested in two worlds</h2>
+    <div class="worlds">
+      {% for world in worlds %}
+      <article class="worlds__item panel">
+        <p><span class="tag {{ 'tag--truth' if loop.first else '' }}">{{ world.tag }}</span></p>
+        <h3>{{ world.name }}</h3>
+        <p>{{ world.text }}</p>
+        <p><a href="{{ url_for(world.endpoint) }}">{{ world.action }}</a></p>
+      </article>
+      {% endfor %}
+    </div>
+
+    <ol class="steps">
+      {% for stage in pipeline if stage.id and stage.id[0] in '23456' %}
+      <li class="steps__item">
+        <span class="steps__number" aria-hidden="true">{{ stage.id }}</span>
+        <div>
+          <h3>{{ stage.title }}</h3>
+          <p>{{ stage.summary }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>What this adds to the standard recipe</h2>
+    <p class="section__intro">The obvious baseline is the standard Open Bandit Pipeline recipe: a static synthetic log, then IPW and DR. CausalGuard adds three things.</p>
+    <div class="novelty">
+      {% for item in novelty %}
+      <article class="novelty__item">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+        <p><a href="{{ url_for(item.endpoint) }}">{{ item.action }}</a></p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap pilot">
+    <div>
+      <h2>The pilot that started it</h2>
+      <p class="section__intro">On the Open Bandit Pipeline's synthetic data, over {{ pilot.seeds }} seeds of {{ '{:,}'.format(pilot.rounds) }} logged rounds, the true value of the new policy was {{ '%.3f'|format(pilot.true_value) }}. These are the team's own figures from the Round 1 abstract. The check at the top of this page runs this site's own simulator instead, which gives {{ '%.3f'|format(lab.true_value) }}, {{ '%.3f'|format(lab.naive_off_by) }} and {{ '%.3f'|format(lab.dr_off_by) }} on its default scenario over {{ lab.seeds }} seeds. The gap from the pilot is the scenario's drift setting and the draw of seeds, not library versions. At a drift of {{ '%g'|format(lab.pilot_drift) }} instead of {{ '%g'|format(lab.default_drift) }} this simulator's naive error is {{ '%.3f'|format(lab.naive_off_by_at_pilot_drift) }}, and the other two numbers move by as much as they differ from one draw of 20 seeds to the next.</p>
+    </div>
+    <figure class="pilot__figure" aria-label="Distance from the true value in the pilot">
+      <div class="pilot__row">
+        <span class="pilot__label">Naive average</span>
+        <span class="pilot__track"><span class="pilot__bar pilot__bar--naive"></span></span>
+        <span class="pilot__value num">off by {{ '%.3f'|format(pilot.naive_off_by) }}</span>
+      </div>
+      <div class="pilot__row">
+        <span class="pilot__label">Doubly robust</span>
+        <span class="pilot__track"><span class="pilot__bar pilot__bar--dr"></span></span>
+        <span class="pilot__value num">off by {{ '%.3f'|format(pilot.dr_off_by) }}</span>
+      </div>
+      <figcaption class="small muted">Bars are drawn to scale.</figcaption>
+    </figure>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/home.js') }}?v={{ app_version }}"></script>
+{% endblock %}

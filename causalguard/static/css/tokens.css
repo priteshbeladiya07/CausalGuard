@@ -1,0 +1,80 @@
+/* Design tokens. Everything else in the stylesheets refers to these names. */
+:root {
+  color-scheme: light;
+
+  /* Surfaces: drafting paper, with white for anything that holds data. */
+  --paper: #f4f5f1;
+  --surface: #ffffff;
+  --sunken: #eaece6;
+
+  /* Ink: the navy of the abstract's architecture diagram. */
+  --ink: #1b2440;
+  --ink-2: #47506a;
+  --ink-3: #5e6880;
+  --rule: #d6dad1;
+  --rule-strong: #8d958a;
+
+  /* One accent: a highlighter. It marks what the engine flags and nothing else. */
+  --marker: #ffdd55;
+  --marker-soft: #fff3bf;
+  --focus: #2b5ce6;
+
+  /* The abstract's diagram language, kept for wayfinding. */
+  --pipeline: #2b5ce6;
+  --pipeline-wash: #eaf0ff;
+  --evaluation: #1f7a54;
+  --evaluation-wash: #e9f4ee;
+  --stretch: #b85f00;
+  --stretch-wash: #fff4e3;
+
+  /* Status: reserved for the reliability flag and for success or failure. */
+  --good: #0ca30c;
+  --good-ink: #0b6b2b;
+  --good-wash: #e4f4e4;
+  --warn: #fab219;
+  --warn-ink: #7a5200;
+  --warn-wash: #fff2cc;
+  --bad: #d03b3b;
+  --bad-ink: #a12424;
+  --bad-wash: #fbe5e3;
+
+  /* Chart series, in fixed order (validated for colour-vision deficiency on white). */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --grid: #e3e6de;
+  --axis: #bfc5ba;
+
+  /* Type */
+  --display: "Bitter", "Fira Sans", Georgia, serif;
+  --text: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --size-0: 0.8125rem;   /* 13 */
+  --size-1: 0.90625rem;  /* 14.5 */
+  --size-2: 1rem;        /* 16 */
+  --size-3: 1.0625rem;   /* 17 */
+  --size-4: 1.25rem;     /* 20 */
+  --size-5: 1.5rem;      /* 24 */
+  --size-6: 1.875rem;    /* 30 */
+  --size-7: 2.375rem;    /* 38 */
+  --size-8: 3rem;        /* 48 */
+
+  /* Space */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --s9: 6rem;
+
+  --radius: 3px;
+  --radius-panel: 5px;
+  --wrap: 73.75rem;       /* 1180 */
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --header-height: 3.75rem;
+}

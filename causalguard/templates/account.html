@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "macros.html" import text_field %}
+{% block title %}Your account{% endblock %}
+
+{% block main %}
+<div class="wrap page-head">
+  <h1>Your account</h1>
+  <p class="lede">Signed in as {{ user.email }}{% if user.role == 'admin' %}, with access to the team inbox{% endif %}.</p>
+</div>
+
+<div class="wrap page-body account">
+  <form class="panel" id="profile-form" novalidate>
+    <h2 class="panel__title">Profile</h2>
+    <p class="notice notice--error" data-form-error hidden tabindex="-1"></p>
+    {{ text_field('name', 'Your name', autocomplete='name', maxlength=80, value=user.name) }}
+    <div class="actions"><button class="btn btn--primary" type="submit">Save name</button></div>
+  </form>
+
+  <form class="panel" id="password-form" novalidate>
+    <h2 class="panel__title">Password</h2>
+    <p class="notice notice--error" data-form-error hidden tabindex="-1"></p>
+    {{ text_field('current_password', 'Current password', type='password', autocomplete='current-password', maxlength=200) }}
+    {{ text_field('new_password', 'New password', type='password', autocomplete='new-password', maxlength=200, help='At least 10 characters.') }}
+    <div class="actions"><button class="btn btn--primary" type="submit">Change password</button></div>
+  </form>
+
+  <section class="panel">
+    <h2 class="panel__title">Your data</h2>
+    <p><a href="{{ url_for('pages.runs') }}">Saved runs</a> and <a href="{{ url_for('pages.real_logs') }}">uploaded logs</a> belong to this account. Each run can be downloaded as CSV or JSON from its page.</p>
+  </section>
+
+  <form class="panel panel--danger" id="delete-form" novalidate>
+    <h2 class="panel__title">Delete this account</h2>
+    <p>This removes your account, every saved run and every uploaded log. Share links stop working. It cannot be undone.</p>
+    <p class="notice notice--error" data-form-error hidden tabindex="-1"></p>
+    {{ text_field('password', 'Type your password to confirm', type='password', autocomplete='current-password', maxlength=200) }}
+    <div class="actions"><button class="btn btn--danger" type="submit">Delete account</button></div>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/account.js') }}?v={{ app_version }}"></script>
+{% endblock %}

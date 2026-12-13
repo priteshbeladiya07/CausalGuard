@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block main %}
+<div class="wrap page-head">
+  <p class="muted num">Error {{ code }}</p>
+  <h1>{{ title }}</h1>
+  <p class="lede">{{ text }}</p>
+  <div class="actions error-actions">
+    <a class="btn btn--primary" href="{{ url_for('pages.home') }}">Go to the home page</a>
+    <a class="btn" href="{{ url_for('pages.lab') }}">Open the simulation lab</a>
+  </div>
+</div>
+{% endblock %}

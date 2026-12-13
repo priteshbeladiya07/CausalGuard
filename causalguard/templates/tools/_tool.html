@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "macros.html" import param_groups, json_data %}
+{% block title %}{{ tool.title }}{% endblock %}
+{% block description %}{{ tool.lede }}{% endblock %}
+
+{% block main %}
+<div class="wrap page-head">
+  <h1>{{ tool.title }}</h1>
+  <p class="lede">{{ tool.lede }}</p>
+</div>
+
+<noscript><div class="wrap"><p class="notice notice--warn">The engine's forms and charts need JavaScript. Turn it on in your browser to run this tool.</p></div></noscript>
+
+<div class="wrap page-body tool">
+  <form class="tool__form panel" id="tool-form" novalidate aria-label="Settings">
+    {% block form_top %}{% endblock %}
+    {% if presets %}
+    <div class="field" data-field="preset">
+      <label class="field__label" for="f-preset">Start from</label>
+      <select class="select" id="f-preset" name="preset" aria-describedby="preset-description">
+        {% for preset in presets %}<option value="{{ preset.id }}">{{ preset.name }}</option>{% endfor %}
+        <option value="custom" hidden>Your own settings</option>
+      </select>
+      <p class="field__help" id="preset-description">{{ presets[0].description }}</p>
+    </div>
+    {% endif %}
+    <p class="notice notice--error" data-form-error hidden tabindex="-1"></p>
+    <div class="tool__groups">
+      {{ param_groups(groups, open=open_groups|default(1)) }}
+    </div>
+    <div class="tool__submit">
+      <button class="btn btn--primary btn--block" type="submit" id="run-button">{{ tool.submit }}</button>
+      <button class="btn btn--small btn--quiet" type="button" id="reset-button">Reset to the starting point</button>
+    </div>
+  </form>
+
+  <section class="tool__results" id="results" aria-label="Results" tabindex="-1">
+    <div id="results-empty" class="empty">
+      {% block empty %}{% endblock %}
+    </div>
+
+    <div id="results-progress" class="panel progress-panel" hidden>
+      <h2 class="panel__title" id="progress-title">{{ tool.running }}</h2>
+      <div class="progress" role="progressbar" aria-labelledby="progress-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress__bar" id="progress-fill"></div>
+      </div>
+      <ol class="stages" id="progress-stages"></ol>
+      <div class="actions"><button class="btn btn--small" type="button" id="cancel-button">Cancel</button></div>
+    </div>
+
+    <div id="results-error" class="notice notice--error" hidden tabindex="-1">
+      <div>
+        <strong id="error-title">The run did not finish</strong>
+        <span id="error-text"></span>
+      </div>
+    </div>
+
+    <div id="results-report" class="report" hidden></div>
+  </section>
+</div>
+
+{% block below %}{% endblock %}
+{{ json_data(tool_data) }}
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/tool.js') }}?v={{ app_version }}"></script>
+{% endblock %}

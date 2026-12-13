@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Architecture{% endblock %}
+{% block description %}The CausalGuard system architecture: two data worlds share one estimation pipeline.{% endblock %}
+
+{% macro box(stage) %}
+<article class="pipe__box pipe__box--{{ stage.kind }}">
+  <h3>{% if stage.id %}<span class="pipe__id">{{ stage.id }}</span> {% endif %}{{ stage.title }}</h3>
+  {% if stage.badge %}<p><span class="tag {{ 'tag--truth' if stage.id == '1A' else '' }}">{{ stage.badge }}</span></p>{% endif %}
+  {% if stage.lines %}
+  <ul class="pipe__lines">{% for line in stage.lines %}<li>{{ line }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if stage.parts %}
+  <dl class="pipe__parts">
+    {% for name, detail in stage.parts %}<div><dt>{{ name }}</dt><dd>{{ detail }}</dd></div>{% endfor %}
+  </dl>
+  {% endif %}
+  {% if stage.foot %}<p class="pipe__foot">{{ stage.foot }}</p>{% endif %}
+  {% if stage.endpoint %}<p class="pipe__link"><a href="{{ url_for(stage.endpoint) }}">{{ caller() }}</a></p>{% endif %}
+</article>
+{% endmacro %}
+
+{% block main %}
+<div class="wrap page-head">
+  <h1>System architecture</h1>
+  <p class="lede">Both data worlds share one estimation pipeline. The synthetic track is scored against exact counterfactual truth. The real-log track uses per-campaign observed click-rate cross-checks.</p>
+</div>
+
+<div class="wrap page-body">
+  <ul class="pipe-key" aria-label="Key">
+    <li><span class="pipe-key__swatch pipe-key__swatch--source"></span>Data sources</li>
+    <li><span class="pipe-key__swatch pipe-key__swatch--pipeline"></span>Estimation pipeline</li>
+    <li><span class="pipe-key__swatch pipe-key__swatch--evaluation"></span>Evaluation</li>
+    <li><span class="pipe-key__swatch pipe-key__swatch--stretch"></span>Stretch goal</li>
+  </ul>
+
+  <div class="pipe">
+    <h2 class="visually-hidden">The pipeline, stage by stage</h2>
+    <div class="pipe__sources">
+      {% call box(pipeline[0]) %}Open the simulation lab{% endcall %}
+      {% call box(pipeline[1]) %}Evaluate real logs{% endcall %}
+    </div>
+    <div class="pipe__arrow" aria-hidden="true"></div>
+    {% call box(pipeline[2]) %}{% endcall %}
+    <div class="pipe__arrow" aria-hidden="true"></div>
+
+    <div class="pipe__main">
+      <div class="pipe__column">
+        {% call box(pipeline[3]) %}{% endcall %}
+        <div class="pipe__arrow" aria-hidden="true"></div>
+        {% call box(pipeline[4]) %}{% endcall %}
+        <div class="pipe__arrow" aria-hidden="true"></div>
+        {% call box(pipeline[5]) %}{% endcall %}
+        <div class="pipe__arrow" aria-hidden="true"></div>
+        {% call box(pipeline[6]) %}Run the benchmark{% endcall %}
+        <div class="pipe__arrow" aria-hidden="true"></div>
+        {% call box(pipeline[7]) %}Browse saved runs{% endcall %}
+      </div>
+      <aside class="pipe__stretch" aria-label="Stretch goal">
+        <article class="pipe__box pipe__box--stretch">
+          <p><span class="tag tag--stretch">{{ stretch.tag }}</span></p>
+          <h3>{{ stretch.title }}</h3>
+          <ul class="pipe__lines">{% for line in stretch.lines %}<li>{{ line }}</li>{% endfor %}</ul>
+          <p class="pipe__foot">Takes the estimates from stage 3 and reports into stage 5.</p>
+          <p class="pipe__link"><a href="{{ url_for(stretch.endpoint) }}">Run the Γ analysis</a></p>
+        </article>
+        <p class="pipe__truth"><span class="tag tag--truth">Synthetic only</span> The exact counterfactual value flows from the simulator in 1A straight to the scoring in stage 5.</p>
+      </aside>
+    </div>
+  </div>
+
+  <details class="group figure-source">
+    <summary>The original figure from the abstract</summary>
+    <div class="group__body">
+      <img src="{{ url_for('static', filename='img/architecture-from-abstract.png') }}" width="1500" height="1664" loading="lazy"
+           alt="System architecture for CausalGuard: synthetic and real logged-data inputs feed shared validation, overlap diagnostics, off-policy estimators, bootstrap uncertainty, evaluation and a reproducible notebook. Gamma sensitivity is a stretch goal.">
+    </div>
+  </details>
+</div>
+{% endblock %}

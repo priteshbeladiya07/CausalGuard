@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Team inbox{% endblock %}
+
+{% block main %}
+<div class="wrap page-head">
+  <h1>Team inbox</h1>
+  <p class="lede">Messages from the contact form, and how the site is being used.</p>
+</div>
+
+<div class="wrap page-body stack-lg">
+  <section class="panel" aria-labelledby="usage-title">
+    <h2 class="panel__title" id="usage-title">Usage</h2>
+    <div id="overview" class="muted">Loading</div>
+  </section>
+
+  <section aria-labelledby="messages-title">
+    <div class="inbox__head">
+      <h2 id="messages-title">Messages</h2>
+      <div class="segmented" role="group" aria-label="Show messages" id="status-filter">
+        <button type="button" data-status="" aria-pressed="true">All</button>
+        <button type="button" data-status="new" aria-pressed="false">New</button>
+        <button type="button" data-status="read" aria-pressed="false">Read</button>
+        <button type="button" data-status="archived" aria-pressed="false">Archived</button>
+      </div>
+    </div>
+    <div id="messages-status" class="muted" role="status">Loading messages</div>
+    <div id="messages"></div>
+    <div class="pager" id="messages-pager" hidden>
+      <button class="btn btn--small" type="button" id="pager-prev">Newer</button>
+      <span id="pager-text"></span>
+      <button class="btn btn--small" type="button" id="pager-next">Older</button>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/inbox.js') }}?v={{ app_version }}"></script>
+{% endblock %}

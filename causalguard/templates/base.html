@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ project.descriptor }}{% endblock %} – CausalGuard</title>
+  <meta name="description" content="{% block description %}CausalGuard checks whether a policy change actually worked: off-policy estimates scored against the exact counterfactual, with bootstrap intervals and a reliability flag.{% endblock %}">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="theme-color" content="#1b2440">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="{{ url_for('static', filename='fonts/bitter-variable.woff') }}">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="{{ url_for('static', filename='fonts/firasans-400.woff') }}">
+  {% for sheet in ['fonts', 'tokens', 'base', 'components', 'pages'] -%}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/' ~ sheet ~ '.css') }}?v={{ app_version }}">
+  {% endfor %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__bar">
+      <a class="wordmark" href="{{ url_for('pages.home') }}" aria-label="CausalGuard home">
+        <img class="wordmark__logo" src="{{ url_for('static', filename='img/logo.png') }}" width="163" height="181" alt="">
+        CausalGuard
+      </a>
+      <button class="nav-toggle btn btn--small" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__group">
+          {% for label, endpoint in tool_nav %}
+          <li><a class="nav-link" href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a></li>
+          {% endfor %}
+        </ul>
+        <div class="site-nav__end">
+          <a class="nav-link" href="{{ url_for('pages.runs') }}"{% if request.endpoint in ('pages.runs', 'pages.run_detail') %} aria-current="page"{% endif %}>Saved runs</a>
+          {% if user %}
+            {% if user.role == 'admin' %}
+            <a class="nav-link" href="{{ url_for('pages.team_inbox') }}"{% if request.endpoint == 'pages.team_inbox' %} aria-current="page"{% endif %}>Inbox</a>
+            {% endif %}
+            <a class="nav-link" href="{{ url_for('pages.account') }}"{% if request.endpoint == 'pages.account' %} aria-current="page"{% endif %} title="Signed in as {{ user.name }}">Account</a>
+            <button class="btn btn--small" type="button" data-sign-out>Sign out</button>
+          {% else %}
+            <a class="nav-link" href="{{ url_for('pages.sign_in') }}"{% if request.endpoint == 'pages.sign_in' %} aria-current="page"{% endif %}>Sign in</a>
+            <a class="btn btn--small btn--primary" href="{{ url_for('pages.create_account') }}">Create account</a>
+          {% endif %}
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div class="site-footer__about">
+        <p><strong>CausalGuard</strong> is a {{ project.stage }} for the {{ project.event }} at the {{ project.host }}: {{ project.problem }}, {{ project.theme }}, {{ project.theme_inline }}.</p>
+        <p>Ground truth is exact in the simulator only. Real logs provide an observed-rate cross-check.</p>
+      </div>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="{{ url_for('pages.contact') }}">Contact the team</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Engine">
+        <h2>Engine</h2>
+        <ul>
+          <li><a href="{{ url_for('pages.lab') }}">Simulation lab</a></li>
+          <li><a href="{{ url_for('pages.benchmark') }}">Benchmark</a></li>
+          <li><a href="{{ url_for('pages.sensitivity') }}">Γ sensitivity</a></li>
+          <li><a href="{{ url_for('pages.real_logs') }}">Real logs</a></li>
+          <li><a href="{{ url_for('pages.api_reference') }}">API reference</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__base">
+      <div class="wrap">Version {{ app_version }}.</div>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <script type="module" src="{{ url_for('static', filename='js/pages/site.js') }}?v={{ app_version }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

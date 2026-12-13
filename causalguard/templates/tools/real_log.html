@@ -1,0 +1,100 @@
+{% extends "tools/_tool.html" %}
+{% set open_groups = 1 %}
+
+{% block form_top %}
+<div class="field" data-field="logged_dataset">
+  <label class="field__label" for="f-logged_dataset">Logged data</label>
+  <select class="select" id="f-logged_dataset" name="logged_dataset" aria-describedby="h-logged_dataset">
+    <option value="">Loading logs</option>
+  </select>
+  <p class="field__help" id="h-logged_dataset">Rounds logged by the policy that was running, with its recorded propensities.</p>
+  <p class="field__error" hidden></p>
+</div>
+<div class="field" data-field="reference_dataset">
+  <label class="field__label" for="f-reference_dataset">Reference log <span class="field__optional">(optional)</span></label>
+  <select class="select" id="f-reference_dataset" name="reference_dataset" aria-describedby="h-reference_dataset">
+    <option value="">None</option>
+  </select>
+  <p class="field__help" id="h-reference_dataset">The other policy's own log. Its observed click rate is what the estimate is checked against.</p>
+  <p class="field__error" hidden></p>
+</div>
+{% endblock %}
+
+{% block empty %}
+<h2>Estimate one policy from another policy's logs</h2>
+<p>This is the Open Bandit check from the abstract: log from the bts policy, estimate the random policy's value from the recorded propensity scores, and compare with random's observed click rate. Then the reverse.</p>
+<p>There is no ground truth in real logs. The observed click rate is a cross-check from a separate log, and the report says whether the two agree within sampling noise.</p>
+<p>Two built-in logs are ready for a <strong>format/plumbing test</strong>. They are synthetic, laid out like Open Bandit Dataset files, and are not ZOZO data: running on them shows that the layout loads and flows through the pipeline, and nothing about real logs. To use real data, upload it below, or run <code>scripts/run_open_bandit.py</code> on the dataset itself.</p>
+{% endblock %}
+
+{% block below %}
+<section class="section">
+  <div class="wrap logs">
+    <div class="logs__main">
+      <h2>Your logs</h2>
+      <div id="datasets-status" class="muted" role="status">Loading logs</div>
+      <div id="datasets-list"></div>
+
+      {% if user %}
+      <form class="panel upload" id="upload-form" novalidate>
+        <h3 class="panel__title">Upload a log</h3>
+        <p class="notice notice--error" data-form-error hidden tabindex="-1"></p>
+        <div class="field" data-field="file">
+          <label class="field__label" for="f-file">CSV file</label>
+          <input class="input" id="f-file" name="file" type="file" accept=".csv,text/csv" aria-describedby="h-file">
+          <p class="field__help" id="h-file">Up to <span id="upload-limit">48</span> MB and 400,000 rows. Larger logs: upload a sample.</p>
+          <p class="field__error" hidden></p>
+        </div>
+        <div class="form-grid">
+          <div class="field" data-field="name">
+            <label class="field__label" for="f-name">Name <span class="field__optional">(optional)</span></label>
+            <input class="input" id="f-name" name="name" type="text" maxlength="80" placeholder="bts, all campaign">
+            <p class="field__error" hidden></p>
+          </div>
+          <div class="field" data-field="policy">
+            <label class="field__label" for="f-policy">Logging policy <span class="field__optional">(optional)</span></label>
+            <input class="input" id="f-policy" name="policy" type="text" maxlength="40" placeholder="bts or random">
+            <p class="field__error" hidden></p>
+          </div>
+        </div>
+        <div class="field" data-field="campaign">
+          <label class="field__label" for="f-campaign">Campaign <span class="field__optional">(optional)</span></label>
+          <input class="input" id="f-campaign" name="campaign" type="text" maxlength="40" placeholder="all, men or women">
+          <p class="field__error" hidden></p>
+        </div>
+        <div class="actions"><button class="btn btn--primary" type="submit">Upload and check the file</button></div>
+      </form>
+      {% else %}
+      <div class="empty">
+        <h3>Sign in to upload your own logs</h3>
+        <p>Uploaded logs are private to your account. The two built-in format/plumbing-test logs work without one.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="{{ url_for('pages.sign_in', next=url_for('pages.real_logs')) }}">Sign in</a>
+          <a class="btn" href="{{ url_for('pages.create_account', next=url_for('pages.real_logs')) }}">Create account</a>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <aside class="logs__side">
+      <h2>What a file needs</h2>
+      <p>One row per logged round. Either layout works; column names are matched without regard to case.</p>
+      <h3>Open Bandit Dataset files</h3>
+      <p>Upload a campaign file as published, for example <code>bts/all/all.csv</code>. The columns <code>item_id</code>, <code>position</code>, <code>click</code> and <code>propensity_score</code> are read directly, and the <code>user_feature</code> columns become the context, as in obp's own loader.</p>
+      <p>The small sample that ships inside the obp package is in the same layout:</p>
+<pre><code>from obp.dataset import OpenBanditDataset
+
+ds = OpenBanditDataset(behavior_policy="bts", campaign="all")
+ds.data.to_csv("bts_all.csv")</code></pre>
+      <h3>Contract columns</h3>
+      <p><code>action</code>, <code>reward</code> and <code>pscore</code> are required. <code>position</code> is optional, and any column starting with <code>x_</code> is used as context.</p>
+      <ul class="plain-list">
+        <li><a href="{{ url_for('api.dataset_template') }}" download>Download a template</a></li>
+        <li><a href="{{ url_for('api.demo_csv', name='bts') }}" download>Download the built-in bts-like log (synthetic, format/plumbing test)</a></li>
+        <li><a href="{{ url_for('api.demo_csv', name='random') }}" download>Download the built-in random log (synthetic, format/plumbing test)</a></li>
+      </ul>
+      <p class="small muted">Rows with a missing action, a non-numeric reward, or a propensity outside 0 to 1 are dropped and counted in the report.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

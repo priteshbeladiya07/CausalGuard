@@ -1,0 +1,120 @@
+{
+ "pilot": {
+  "true_value": 0.71,
+  "naive_off_by": 0.126,
+  "dr_off_by": 0.01
+ },
+ "weight_cap": 20,
+ "rounds": 5000,
+ "by_drift": {
+  "seeds": {
+   "first": 70000,
+   "count": 200
+  },
+  "rows": [
+   {
+    "drift": 0.6,
+    "true_value": 0.7019951172445321,
+    "naive_off_by": 0.10417988275546765,
+    "dr_off_by": 0.007988852281487662
+   },
+   {
+    "drift": 0.7,
+    "true_value": 0.7019951172445321,
+    "naive_off_by": 0.11872788275546765,
+    "dr_off_by": 0.007988852281487662
+   },
+   {
+    "drift": 0.74,
+    "true_value": 0.7019951172445321,
+    "naive_off_by": 0.12432388275546766,
+    "dr_off_by": 0.007988852281487662
+   },
+   {
+    "drift": 0.76,
+    "true_value": 0.7019951172445321,
+    "naive_off_by": 0.12703588275546765,
+    "dr_off_by": 0.007988852281487662
+   },
+   {
+    "drift": 0.78,
+    "true_value": 0.7019951172445321,
+    "naive_off_by": 0.12970288275546765,
+    "dr_off_by": 0.007988852281487662
+   },
+   {
+    "drift": 0.8,
+    "true_value": 0.7019951172445321,
+    "naive_off_by": 0.1323378827554677,
+    "dr_off_by": 0.007988852281487662
+   }
+  ]
+ },
+ "closest_drift": 0.76,
+ "blocks_at_closest_drift": {
+  "seeds": {
+   "first": 0,
+   "count": 2000
+  },
+  "block_size": 20,
+  "count": 100,
+  "range": {
+   "true_value": [
+    0.6794712058001464,
+    0.7192426469610211
+   ],
+   "naive_off_by": [
+    0.11922735303897872,
+    0.13582879419985355
+   ],
+   "dr_off_by": [
+    0.005082339519734652,
+    0.013298422246032587
+   ]
+  },
+  "closest": [
+   {
+    "first_seed": 1800,
+    "last_seed": 1819,
+    "true_value": 0.7098931118557894,
+    "naive_off_by": 0.12495688814421071,
+    "dr_off_by": 0.00881808972432464
+   },
+   {
+    "first_seed": 1460,
+    "last_seed": 1479,
+    "true_value": 0.7108312285425581,
+    "naive_off_by": 0.12423877145744189,
+    "dr_off_by": 0.009726005016379751
+   },
+   {
+    "first_seed": 1780,
+    "last_seed": 1799,
+    "true_value": 0.7108362971344782,
+    "naive_off_by": 0.1264237028655218,
+    "dr_off_by": 0.008113908854040291
+   },
+   {
+    "first_seed": 480,
+    "last_seed": 499,
+    "true_value": 0.7078276268978916,
+    "naive_off_by": 0.1254323731021084,
+    "dr_off_by": 0.009237721608219219
+   },
+   {
+    "first_seed": 840,
+    "last_seed": 859,
+    "true_value": 0.707743391907188,
+    "naive_off_by": 0.12601660809281207,
+    "dr_off_by": 0.008407682913757163
+   }
+  ],
+  "match_to_three_decimals": 0,
+  "within_tolerance": 20,
+  "tolerance": [
+   0.005,
+   0.003,
+   0.002
+  ]
+ }
+}

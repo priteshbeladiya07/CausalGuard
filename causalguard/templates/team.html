@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Team and milestones{% endblock %}
+{% block description %}The CausalGuard milestone plan and the risks.{% endblock %}
+
+{% block main %}
+<div class="wrap page-head">
+  <h1>Team and milestones</h1>
+  <p class="lede">All work runs on a CPU with open-source Python tools, so no special hardware is needed.</p>
+</div>
+
+<div class="wrap page-body stack-lg">
+  <section aria-labelledby="milestones-title">
+    <h2 id="milestones-title">Milestones</h2>
+    <p class="section__intro">Status as of {{ today.day }} {{ today.strftime('%B %Y') }}.</p>
+    <ol class="timeline">
+      {% for item in milestones %}
+      <li class="timeline__item timeline__item--{{ item.status }}">
+        <p class="timeline__when">{{ item.when }}</p>
+        <div class="timeline__what">
+          <h3>{{ item.what }}</h3>
+          <p>
+            <span class="tag {{ 'tag--done' if item.status == 'done' else 'tag--current' if item.status == 'current' else '' }}">{{ item.status_label }}</span>
+            {% if item.note %}<span class="small muted">{{ item.note }}</span>{% endif %}
+            {% if item.days_left is not none %}<span class="small muted">{{ 'Due today' if item.days_left == 0 else item.days_left ~ (' day left' if item.days_left == 1 else ' days left') }}</span>{% endif %}
+          </p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="risks-title">
+    <h2 id="risks-title">What could go wrong</h2>
+    <div class="table-scroll">
+      <table class="table">
+        <caption class="visually-hidden">Risks and the answer to each</caption>
+        <thead><tr><th scope="col">Risk</th><th scope="col">The answer</th></tr></thead>
+        <tbody>
+          {% for item in risks %}
+          <tr><th scope="row">{{ item.risk }}</th><td>{{ item.answer }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="section__intro"><a href="{{ url_for('pages.contact') }}">Send the team a message</a></p>
+  </section>
+</div>
+{% endblock %}

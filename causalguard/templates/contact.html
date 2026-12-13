@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "macros.html" import text_field %}
+{% block title %}Contact the team{% endblock %}
+
+{% block main %}
+<div class="wrap page-head">
+  <h1>Contact the team</h1>
+  <p class="lede">Questions about the method, a result you could not reproduce, or logged data you would like to try. The message goes to the three of us.</p>
+</div>
+
+<div class="wrap page-body split">
+  <form class="panel" id="contact-form" novalidate>
+    <p class="notice notice--error" data-form-error hidden tabindex="-1"></p>
+    <div class="form-grid">
+      {{ text_field('name', 'Your name', autocomplete='name', maxlength=80, value=user.name if user else '') }}
+      {{ text_field('email', 'Email', type='email', autocomplete='email', maxlength=254, value=user.email if user else '', help='We reply to this address.') }}
+    </div>
+    {{ text_field('organization', 'Organisation', optional=true, autocomplete='organization', maxlength=120) }}
+    <div class="field" data-field="topic">
+      <label class="field__label" for="f-topic">What is it about?</label>
+      <select class="select" id="f-topic" name="topic">
+        <option value="">Choose one</option>
+        {% for value, label in topics %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+      </select>
+      <p class="field__error" hidden></p>
+    </div>
+    <div class="field" data-field="message">
+      <label class="field__label" for="f-message">Message</label>
+      <textarea class="textarea" id="f-message" name="message" maxlength="4000" aria-describedby="h-message"></textarea>
+      <p class="field__help" id="h-message">At least 20 characters. If it is about a run, include its share link.</p>
+      <p class="field__error" hidden></p>
+    </div>
+    <div class="trap" aria-hidden="true">
+      <label for="f-website">Leave this field empty</label>
+      <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="actions"><button class="btn btn--primary" type="submit">Send message</button></div>
+  </form>
+
+  <div class="panel" id="contact-done" hidden tabindex="-1">
+    <h2 class="panel__title">Message sent</h2>
+    <p>Thanks. One of us will reply to the address you gave.</p>
+    <p><button class="btn" type="button" id="contact-again">Send another message</button></p>
+  </div>
+
+  <aside class="split__side">
+    <h2>Before you write</h2>
+    <ul class="plain-list">
+      <li><a href="{{ url_for('pages.approach') }}">The approach</a> covers the estimators and the evaluation plan.</li>
+      <li>Every run in the <a href="{{ url_for('pages.lab') }}">lab</a> repeats exactly on the same seed, so a share link is the fastest way to show us a result.</li>
+      <li>For real logs, the <a href="{{ url_for('pages.real_logs') }}">real-logs page</a> lists the columns a file needs.</li>
+    </ul>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/contact.js') }}?v={{ app_version }}"></script>
+{% endblock %}

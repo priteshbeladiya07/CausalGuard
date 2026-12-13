@@ -1,0 +1,15 @@
+{% extends "tools/_tool.html" %}
+{% set open_groups = 1 %}
+{% block empty %}
+<h2>Run the evaluation plan</h2>
+<p>The benchmark repeats the closed loop on many independent worlds and scores every estimator against the exact counterfactual. It reports the metrics the abstract lists:</p>
+<ul class="plain-list">
+  <li>relative error and RMSE over 20 or more seeds</li>
+  <li>interval coverage and width</li>
+  <li>Spearman rank correlation across candidate policies: does the estimator pick the right winner?</li>
+  <li>error growth across deployment rounds</li>
+  <li>whether the reliability flag predicts failures</li>
+</ul>
+<p>It then tests the abstract's claim, one part at a time, against the numbers from this run.</p>
+<p class="small muted">The default takes about half a minute. Progress is shown seed by seed and you can cancel at any point. The numbers in RESULTS.md come from seeds that no threshold was chosen on; it says which seeds each number uses (<code>scripts/run_validation.py</code>).</p>
+{% endblock %}

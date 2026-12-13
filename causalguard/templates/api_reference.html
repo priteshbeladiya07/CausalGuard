@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}API reference{% endblock %}
+{% block description %}The CausalGuard JSON API: queue runs, follow jobs, read results, upload logs.{% endblock %}
+
+{% macro endpoint(method, path, text) %}
+<tr><th scope="row"><span class="method method--{{ method|lower }}">{{ method }}</span> <code>{{ path }}</code></th><td>{{ text }}</td></tr>
+{% endmacro %}
+
+{% block main %}
+<div class="wrap page-head">
+  <h1>API reference</h1>
+  <p class="lede">Everything the pages do goes through a small JSON API under <code>/api</code>, so a notebook or a script can drive the engine the same way.</p>
+</div>
+
+<div class="wrap page-body doc">
+  <nav class="doc__toc" aria-label="On this page">
+    <ol>
+      <li><a href="#basics">Basics</a></li>
+      <li><a href="#runs">Runs and jobs</a></li>
+      <li><a href="#logs">Logs</a></li>
+      <li><a href="#accounts">Accounts</a></li>
+      <li><a href="#example">A complete example</a></li>
+    </ol>
+  </nav>
+
+  <div class="doc__body">
+    <section class="doc__section" id="basics">
+      <h2>Basics</h2>
+      <div class="prose">
+        <p>Requests and responses are JSON. The session lives in a cookie, so keep cookies between calls.</p>
+        <p>Every request that changes something must send the session's token in an <code>X-CSRF-Token</code> header. Read it from <code>GET /api/session</code>. Signing in or out issues a new token, returned in that response as <code>csrf_token</code>.</p>
+        <p>Errors always have the same shape. <code>fields</code> is present when specific inputs were rejected:</p>
+<pre><code>{"error": {"code": "validation_error",
+           "message": "Some settings are out of range.",
+           "fields": {"n_rounds": "Logged rounds per period must be between 500 and 50,000."}}}</code></pre>
+      </div>
+    </section>
+
+    <section class="doc__section" id="runs">
+      <h2>Runs and jobs</h2>
+      <div class="prose"><p>A run is queued, worked on in the background, then saved. Poll the job until its status is <code>succeeded</code>, <code>failed</code> or <code>cancelled</code>.</p></div>
+      <div class="table-scroll"><table class="table api-table">
+        <caption class="visually-hidden">Run and job endpoints</caption>
+        <thead><tr><th scope="col">Endpoint</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          {{ endpoint('POST', '/api/runs', 'Queue a run. Body: kind (simulation, benchmark, sensitivity or real_log), config, and an optional title. Answers 202 with the job.') }}
+          {{ endpoint('GET', '/api/jobs/{id}', 'Status, progress from 0 to 1, the current stage and, once finished, run_slug.') }}
+          {{ endpoint('POST', '/api/jobs/{id}/cancel', 'Ask a queued or running job to stop.') }}
+          {{ endpoint('GET', '/api/runs', 'Your saved runs, newest first. Query: kind, q (name contains), page.') }}
+          {{ endpoint('GET', '/api/runs/{slug}', 'One run with its config, settings and full result. Works for anyone if the run is shared.') }}
+          {{ endpoint('PATCH', '/api/runs/{slug}', 'Change title, notes or is_public.') }}
+          {{ endpoint('DELETE', '/api/runs/{slug}', 'Delete a run.') }}
+          {{ endpoint('GET', '/api/runs/{slug}/export.csv', 'The main results table as CSV. Also export.json.') }}
+          {{ endpoint('POST', '/api/quick-check', 'A small lab run answered immediately and not saved. Body: optional seed.') }}
+        </tbody>
+      </table></div>
+      <div class="prose"><p>Any setting left out of <code>config</code> takes its default. The settings and their ranges are the ones on each tool's form.</p></div>
+    </section>
+
+    <section class="doc__section" id="logs">
+      <h2>Logs</h2>
+      <div class="table-scroll"><table class="table api-table">
+        <caption class="visually-hidden">Log endpoints</caption>
+        <thead><tr><th scope="col">Endpoint</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          {{ endpoint('GET', '/api/datasets', 'The built-in logs and, when signed in, your uploads.') }}
+          {{ endpoint('POST', '/api/datasets', 'Upload a CSV as multipart form data: file, and optional name, policy, campaign. Needs an account.') }}
+          {{ endpoint('DELETE', '/api/datasets/{slug}', 'Delete one of your uploads.') }}
+          {{ endpoint('GET', '/api/datasets/template.csv', 'A template in the contract layout.') }}
+        </tbody>
+      </table></div>
+      <div class="prose"><p>For a <code>real_log</code> run, put the logs' slugs in the config as <code>logged_dataset</code> and, optionally, <code>reference_dataset</code>.</p></div>
+    </section>
+
+    <section class="doc__section" id="accounts">
+      <h2>Accounts</h2>
+      <div class="table-scroll"><table class="table api-table">
+        <caption class="visually-hidden">Account endpoints</caption>
+        <thead><tr><th scope="col">Endpoint</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          {{ endpoint('GET', '/api/session', 'The signed-in user, if any, and the CSRF token.') }}
+          {{ endpoint('POST', '/api/auth/register', 'Create an account and sign in. Body: name, email, password.') }}
+          {{ endpoint('POST', '/api/auth/login', 'Sign in. Body: email, password.') }}
+          {{ endpoint('POST', '/api/auth/logout', 'Sign out.') }}
+          {{ endpoint('PATCH', '/api/account', 'Change your name.') }}
+          {{ endpoint('POST', '/api/account/password', 'Change your password. Body: current_password, new_password.') }}
+          {{ endpoint('DELETE', '/api/account', 'Delete your account and everything in it. Body: password.') }}
+          {{ endpoint('POST', '/api/contact', 'Send the team a message. Body: name, email, topic, message, optional organization.') }}
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="doc__section" id="example">
+      <h2>A complete example</h2>
+      <div class="prose"><p>Queue the closed loop from Python, wait for it, and read the doubly robust error in each round.</p></div>
+<pre><code>import time
+import requests
+
+base = "{{ request.url_root.rstrip('/') }}"
+http = requests.Session()
+token = http.get(f"{base}/api/session").json()["csrf_token"]
+
+job = http.post(
+    f"{base}/api/runs",
+    headers={"X-CSRF-Token": token},
+    json={"kind": "simulation",
+          "config": {"mode": "closed_loop", "n_deployments": 5, "drift": 0.15, "seed": 7}},
+).json()["job"]
+
+while job["status"] in ("queued", "running"):
+    time.sleep(0.5)
+    job = http.get(f"{base}/api/jobs/{job['id']}").json()["job"]
+
+run = http.get(f"{base}/api/runs/{job['run_slug']}").json()["run"]
+for r in run["result"]["rounds"]:
+    dr = next(e for e in r["estimates"] if e["key"] == "dr")
+    print(r["round"], round(dr["error"], 4), r["diagnostics"]["flag"]["level"])</code></pre>
+    </section>
+  </div>
+</div>
+{% endblock %}

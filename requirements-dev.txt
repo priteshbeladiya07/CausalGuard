@@ -1,0 +1,8 @@
+-r requirements.txt
+pytest>=7.4
+matplotlib>=3.7        # figures for RESULTS.md (python scripts/run_validation.py figures)
+
+# Optional, for the browser tests in tests/e2e (they are skipped without it):
+#   pip install playwright && playwright install chromium
+# Optional, to compare the estimators with obp's (scripts/crosscheck_obp.py); needs Python 3.8 or 3.9:
+#   pip install obp==0.5.5

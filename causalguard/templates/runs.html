@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Saved runs{% endblock %}
+
+{% block main %}
+<div class="wrap page-head">
+  <h1>Saved runs</h1>
+  <p class="lede">Every run is kept with its settings and seed, so it can be opened again, shared by link, or repeated on a fresh seed.</p>
+</div>
+
+<div class="wrap page-body">
+  {% if not user %}
+  <p class="notice" id="visitor-note">These runs are kept in this browser only. <a href="{{ url_for('pages.create_account', next=url_for('pages.runs')) }}">Create an account</a> to keep them and open them anywhere.</p>
+  {% endif %}
+
+  <form class="filters" id="filters" role="search" aria-label="Filter saved runs">
+    <div class="field">
+      <label class="field__label" for="filter-kind">Tool</label>
+      <select class="select" id="filter-kind" name="kind">
+        <option value="">All tools</option>
+        <option value="simulation">Simulation lab</option>
+        <option value="benchmark">Benchmark</option>
+        <option value="sensitivity">Γ sensitivity</option>
+        <option value="real_log">Real logs</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field__label" for="filter-q">Name contains</label>
+      <input class="input" id="filter-q" name="q" type="search" maxlength="80" autocomplete="off">
+    </div>
+  </form>
+
+  <div id="runs-status" class="muted" role="status">Loading saved runs</div>
+  <div id="runs-list"></div>
+  <div class="pager" id="runs-pager" hidden>
+    <button class="btn btn--small" type="button" id="pager-prev">Newer</button>
+    <span id="pager-text"></span>
+    <button class="btn btn--small" type="button" id="pager-next">Older</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/runs.js') }}?v={{ app_version }}"></script>
+{% endblock %}

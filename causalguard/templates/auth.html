@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "macros.html" import text_field, json_data %}
+{% set creating = mode == 'create-account' %}
+{% block title %}{{ 'Create an account' if creating else 'Sign in' }}{% endblock %}
+
+{% block main %}
+<div class="wrap page-head">
+  <h1>{{ 'Create an account' if creating else 'Sign in' }}</h1>
+  <p class="lede">{% if creating %}An account keeps your runs, lets you share them by link and lets you upload your own logs.{% else %}Pick up your saved runs and uploaded logs.{% endif %}</p>
+</div>
+
+<div class="wrap page-body split">
+  <form class="panel" id="auth-form" novalidate>
+    <p class="notice notice--error" data-form-error hidden tabindex="-1"></p>
+    {% if creating %}
+    {{ text_field('name', 'Your name', autocomplete='name', maxlength=80) }}
+    {% endif %}
+    {{ text_field('email', 'Email', type='email', autocomplete='email', maxlength=254) }}
+    {{ text_field('password', 'Password', type='password', autocomplete='new-password' if creating else 'current-password', maxlength=200,
+                  help='At least 10 characters. A few unrelated words work well.' if creating else none) }}
+    <div class="actions">
+      <button class="btn btn--primary" type="submit">{{ 'Create account' if creating else 'Sign in' }}</button>
+    </div>
+    <p class="small">
+      {% if creating %}Already have an account? <a href="{{ url_for('pages.sign_in', next=next) }}">Sign in</a>
+      {% else %}New here? <a href="{{ url_for('pages.create_account', next=next) }}">Create an account</a>{% endif %}
+    </p>
+  </form>
+
+  <aside class="split__side">
+    <h2>You can use the engine without one</h2>
+    <p>The lab, the benchmark and the Γ analysis all run without signing in. Runs you make are kept in this browser, and move into your account when you create one.</p>
+    <p>Uploading your own logs needs an account, so that only you can see them.</p>
+  </aside>
+</div>
+{{ json_data({'mode': mode, 'next': next}) }}
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/pages/auth.js') }}?v={{ app_version }}"></script>
+{% endblock %}

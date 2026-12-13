@@ -1,0 +1,14 @@
+{% extends "tools/_tool.html" %}
+{% set open_groups = 1 %}
+{% block empty %}
+<h2>Choose a starting point and run it</h2>
+<p>The lab builds a small world where rewards follow a known rule. An old policy logs rounds, a new policy is proposed, and every estimator tries to value the new policy from the old one's logs alone.</p>
+<p>Because the rule is known, the true answer is too. You will see:</p>
+<ul class="plain-list">
+  <li>a plain verdict: what before/after says, what the counterfactual says, and the truth</li>
+  <li>six estimates with bootstrap intervals, drawn against the true value</li>
+  <li>the overlap gate, with the reliability flag and the weights behind it</li>
+  <li>in the closed loop, how each of these changes as the deployed policy is refit</li>
+</ul>
+<p class="small muted">A run of 5,000 rounds takes under a second. Every run is saved and repeats exactly on the same seed.</p>
+{% endblock %}
